@@ -97,21 +97,6 @@ main{flex:1;width:100%;max-width:1120px;margin:auto;padding:26px 18px 40px}
 @media(prefers-reduced-motion:reduce){.lit b{opacity:1}.lit i{opacity:.1}}
 .soon{text-align:center;color:#6d5f54}
 
-/* 배경음악 막대 */
-#bgm{position:fixed;left:50%;bottom:calc(10px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:20;width:min(340px,calc(100vw - 40px));height:26px;display:grid;grid-template-columns:20px auto minmax(0,1fr);gap:0 8px;align-items:center;padding:0 14px 0 6px;border-radius:13px;background:#fffefaf0;box-shadow:0 0 0 1px #40342c40;color:#40342c}
-#bgm button{position:relative;width:20px;height:26px;padding:0;background:none}#bgm button::after{content:"";position:absolute;inset:-9px -10px -9px -14px}#bgm svg{display:block;width:14px;height:14px;margin:auto;fill:#e4573d}
-#bgm p{font:400 14px/1 "Poor Story","Noto Sans KR",sans-serif;white-space:nowrap;margin:0}
-#bgm input{-webkit-appearance:none;appearance:none;width:100%;height:26px;margin:0;background:linear-gradient(90deg,#e4573d var(--p,0%),#d9cdbd var(--p,0%)) 0 50%/100% 2px no-repeat;cursor:pointer}
-#bgm input::-webkit-slider-thumb{-webkit-appearance:none;width:8px;height:8px;border-radius:50%;background:#e4573d}#bgm input::-moz-range-thumb{width:8px;height:8px;border:0;border-radius:50%;background:#e4573d}
-@media(max-width:799px){#home{padding-bottom:52px}}@media(min-width:800px){#bgm{left:20px;bottom:20px;transform:none;width:300px}}#room{padding-bottom:104px}#cr{position:relative;margin:-92px 0 0;height:92px;padding:0 20px;text-align:center;font:400 12px/1.5 "Noto Sans KR",sans-serif;color:#7d6f62}#room[hidden]+#cr{display:none}#cr a{color:inherit}
-
-/* 크게 보기 */
-dialog{border:0;padding:0;background:#2b2420;color:#fffefa;width:100vw;height:100%;max-width:none;max-height:none}
-#read{background:#5a5da8;overflow:hidden}#read iframe{display:block;border:0;width:100%;height:100%}
-#pan,#mov{width:100%;height:calc(100% - 104px);object-fit:contain}#pan{overflow:auto}#big{height:100%;object-fit:contain;cursor:zoom-in}#pan.in #big{width:max(260%,1200px);height:auto;max-width:none;cursor:zoom-out}
-#who{height:40px;line-height:40px;text-align:center;font-weight:500;overflow:hidden}
-#box>div:last-child{height:64px;display:flex;justify-content:space-between;align-items:center;padding:0 12px}#box>div:last-child button{min-height:48px;padding:0 18px;font:400 20px "Poor Story",sans-serif}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style><script>addEventListener('keydown',e=>{if(e.key==='Tab'||e.key.startsWith('Arrow'))document.documentElement.classList.add('kb')},true);addEventListener('pointerdown',()=>document.documentElement.classList.remove('kb'),true)</script></head><body>
 
 <div id="home">
@@ -120,9 +105,9 @@ dialog{border:0;padding:0;background:#2b2420;color:#fffefa;width:100vw;height:10
 <nav id="rooms" aria-label="전시실 고르기"></nav>
 <img id="land" src="v12/land.webp" alt="">
 </div>
-<div id="room" hidden></div><p id="cr">배경음악 피아노 소리: Salamander Grand Piano, Alexander Holm (<a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a>)</p>
+<div id="room" hidden></div>
 
-<div id="bgm" role="group" aria-label="배경음악"><button id="bp" aria-label="배경음악 재생"><svg viewBox="0 0 24 24"><path id="bi" d="M7 4v16l13-8z"/></svg></button><p>등굣길 산책</p><input id="bs" type="range" min="0" max="1000" value="0" aria-label="재생 위치"><audio id="ba" src="v17/song.mp3" loop preload="metadata"></audio></div>
+
 <dialog id="read" aria-label="진로책 넘겨 보기"></dialog>
 <dialog id="box" aria-label="작품 크게 보기"><div id="pan"><img id="big" alt=""></div><video id="mov" controls playsinline></video><p id="who"></p><div><button id="prev">이전</button><button id="shut">닫기</button><button id="next">다음</button></div></dialog>
 
@@ -464,18 +449,6 @@ $('prev').onclick=()=>go(-1);$('next').onclick=()=>go(1);$('shut').onclick=()=>$
 $('box').onkeydown=e=>{if(e.key==='ArrowLeft')go(-1);if(e.key==='ArrowRight')go(1)};
 $('box').addEventListener('close',()=>$('mov').pause());
 $('big').onclick=e=>{const p=$('pan'),q=$('big').getBoundingClientRect(),x=(e.clientX-q.left)/q.width,y=(e.clientY-q.top)/q.height;if(p.classList.toggle('in')){p.scrollLeft=x*p.scrollWidth-p.clientWidth/2;p.scrollTop=y*p.scrollHeight-p.clientHeight/2}};
-/* 배경음악: 첫 터치에 시작하고, 소리 나는 영상이 나오면 멈췄다가 닫으면 이어진다 */
-{const a=$('ba'),V=.45;let off=false,held=false;a.volume=V;
- const ui=()=>{const on=!a.paused;$('bi').setAttribute('d',on?'M6 4h4v16H6zM14 4h4v16h-4z':'M7 4v16l13-8z');$('bp').setAttribute('aria-label',on?'배경음악 멈춤':'배경음악 재생')};
- const start=()=>{if(!off&&!held&&a.paused)a.play().catch(()=>{})};
- $('bp').onclick=()=>{if(a.paused){off=false;held=false;a.play().catch(()=>{})}else{off=true;a.pause()}};
- a.onplay=a.onpause=ui;a.ontimeupdate=()=>{const r=a.currentTime/a.duration||0;$('bs').value=r*1000;$('bs').style.setProperty('--p',r*100+'%')};
- $('bs').oninput=e=>{if(a.duration)a.currentTime=e.target.value/1000*a.duration};
- $('mov').addEventListener('play',()=>{if(!a.paused)a.pause();held=true});
- $('mov').addEventListener('volumechange',()=>{});
- $('box').addEventListener('close',()=>{if(held){held=false;start()}});
- addEventListener('click',e=>{if(!e.target.closest('#bgm'))setTimeout(()=>{if(!$('box').open||$('mov').hidden)start()},0)});start();
- document.addEventListener('visibilitychange',()=>{if(document.hidden&&!a.paused){a.pause();held=true}else if(!document.hidden&&held&&!$('box').open){held=false;start()}})}
 route();
 }</script>
 </body></html>
