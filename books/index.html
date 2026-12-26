@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<title>나만의 진로책</title>
+<meta name="description" content="교육활동 전시회의 진로책 읽기 화면. 학생이 만든 진로책 한 권을 실제 책처럼 위로 또는 옆으로 넘겨 본다. 넘길 때 종이 소리가 난다.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light;--bg:#5a5da8;--ink:#211d4a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:#fff;font:16px/1.5 'Noto Sans KR','Apple SD Gothic Neo',sans-serif;overflow-x:clip}
+h1,h2{font:400 34px/1.1 'Do Hyeon','Noto Sans KR',sans-serif;margin:0}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+[hidden]{display:none!important}
+/* 책 속의 책: 윤영이 노트북 */
+#pop{position:absolute;left:26%;top:46.5%;width:67%;height:41.5%;padding:0;border:3px dashed #e0452f;border-radius:16% / 20%;background:#ff5a3c14;animation:blink 1.6s ease-in-out infinite;z-index:3}
+#pop b{position:absolute;left:50%;bottom:calc(100% - 4px);transform:translateX(-50%);white-space:nowrap;background:#e0452f;color:#fff;font:400 15px/1 'Do Hyeon','Noto Sans KR',sans-serif;padding:7px 11px;border-radius:14px}
+@keyframes blink{50%{box-shadow:0 0 0 7px #e0452f40}}
+#lap{border:0;padding:0;width:100%;height:100%;max-width:none;max-height:none;background:#3b3d7af2;color:#fff;overflow:hidden}
+#lap[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto;justify-items:center;gap:10px;padding:16px}
+#lap h3{font:400 22px/1.3 'Do Hyeon','Noto Sans KR',sans-serif;margin:0;text-align:center;word-break:keep-all}#lap h3 small{display:block;font:400 14px/1.5 'Noto Sans KR',sans-serif}
+#pc{--q:min(92vw,560px,(100dvh - 190px)*.59);width:var(--q);height:calc(var(--q)*1.68);align-self:center;position:relative;perspective:1500px}
+#pc img{position:absolute;left:0;width:100%;height:auto;display:block}#pc>img{bottom:0;border-radius:0 0 7% 7%}
+#lid{position:absolute;left:0;bottom:0;width:100%;aspect-ratio:900/754;transform-origin:50% 0;transform-style:preserve-3d;transition:transform 1.1s cubic-bezier(.4,.1,.3,1)}
+#lid img{top:0;height:100%;backface-visibility:hidden;-webkit-backface-visibility:hidden;filter:drop-shadow(0 3px 5px #1a174055)}#lid img+img{transform:rotateX(180deg)}
+#lap.on #lid{transform:rotateX(180deg)}
+/* 읽기 화면 */
+#app{height:100dvh;min-height:500px;display:grid;grid-template:auto minmax(0,1fr) auto/minmax(0,1fr);gap:6px;padding:10px 16px 16px}
+.big #app{height:auto;min-height:100dvh}
+header{display:flex;align-items:center;gap:12px}
+#back{min-height:44px;padding:0 16px;border-radius:22px;background:#fbf6ea;font-weight:700}
+h2{font-size:22px;flex:1;word-break:keep-all;text-wrap:balance}#snd{flex:none;min-height:44px;padding:0 4px;font-size:14px}
+#stage{display:grid;place-items:center}
+#book{position:relative;width:var(--bw);height:var(--bh);perspective:2200px;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
+.big #book{touch-action:auto;cursor:pointer}
+.big .h#stage{justify-items:start;overflow-x:auto;overflow-y:hidden;margin:0 -16px;padding:14px 16px 26px}
+.pg,.f{background:#fbfaf7 calc(var(--px,0px) + var(--ox,0px)) calc(var(--py,0px) + var(--oy,0px))/var(--bz,var(--w) var(--h)) no-repeat}
+.pg{position:absolute;width:var(--w);height:var(--h)}
+.pg::after,.f::after{content:"";position:absolute;inset:0;border-radius:inherit;background:#2a1c00;opacity:var(--s,0)}
+.pg::before,.f::before{content:"";position:absolute;bottom:calc(100% - 1px);left:0;right:0;height:calc(var(--w)*.15625);background:var(--hd,none) var(--hx,0) 0/var(--w) 100% no-repeat}
+#top{left:0;top:0}#bot{right:0;bottom:0}
+.v #top,.v .last>.b{border-radius:var(--r) var(--r) 0 0}.v #bot,.v .last>.a{border-radius:0 0 var(--r) var(--r)}
+.h #top,.h .last>.b{border-radius:var(--r) 0 0 var(--r)}.h #bot,.h .last>.a{border-radius:0 var(--r) var(--r) 0}
+#fold{position:absolute;pointer-events:none;--g:#0000,#0002 48%,#0004 50%,#0002 52%,#0000}
+.v #fold{left:0;right:0;top:calc(50% - 12px);height:24px;background:linear-gradient(var(--g))}
+.h #fold{top:0;bottom:0;left:calc(50% - 12px);width:24px;background:linear-gradient(90deg,var(--g))}
+#leaf{position:absolute;width:var(--w);height:0;transform-style:preserve-3d;pointer-events:none}
+.v #leaf{left:0;top:50%}.h #leaf{left:50%;top:0;height:var(--h)}
+.s{position:absolute;left:0;top:0;transform-style:preserve-3d;will-change:transform}
+.v .s{width:100%;height:var(--st);top:var(--st);transform-origin:50% 0}
+.h .s{height:100%;width:var(--st);left:var(--st);transform-origin:0 50%}
+.v #leaf>.s{top:0}.h #leaf>.s{left:0}
+.f{position:absolute;left:0;top:0;width:100%;height:100%;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.v .f{height:calc(100% + .7px)}.h .f{width:calc(100% + .7px)}
+.v .b{transform:rotateX(180deg)}.h .b{transform:rotateY(180deg)}
+nav{display:grid;gap:8px;justify-items:center}
+#label{font:400 20px/1.2 'Do Hyeon','Noto Sans KR',sans-serif;margin:0;text-align:center}
+#bricks{display:flex;width:100%;max-width:440px}
+#bricks button{flex:1;height:44px;padding:12px 0 0}
+#bricks i{display:block;height:26px;background:var(--c);position:relative;transition:transform .25s}
+#bricks i::before,#bricks i::after{content:"";position:absolute;top:-6px;width:24%;height:7px;background:var(--c);border-radius:2px 2px 0 0}
+#bricks i::before{left:17%}#bricks i::after{right:17%}
+#bricks [aria-current=true] i{transform:translateY(-8px);box-shadow:0 8px 0 #0000001f}
+.row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.row button{min-height:44px;padding:0 18px;border-radius:8px;background:var(--ink);color:#fff}
+.row .q,#back{color:var(--ink)}.row .q{background:#fff;color:var(--ink)}
+.row button:disabled{opacity:.3;cursor:default}
+@media(max-width:899px){.big nav{position:sticky;bottom:0;background:var(--bg);padding:8px 0;z-index:5}.big #bricks,.big #label{display:none}}
+@media(min-width:900px){h1{font-size:48px}h2{font-size:28px}#shelf{padding-top:44px}#list button{grid-template-rows:260px auto}#app{padding:20px 40px}}
+@media(prefers-reduced-motion:reduce){#bricks i,#list .k{transition:none}}
+</style></head><body>
+<div id="app">
+<header><button id="back">닫기</button><h2 id="title"></h2><button id="snd">소리 끄기</button></header>
+<main id="stage"><div id="book" aria-hidden="true"><div class="pg" id="top"></div><div class="pg" id="bot"></div><div id="fold"></div><div id="leaf"></div></div></main>
+<nav aria-label="책 넘기기"><p id="label"></p><div id="bricks"></div>
+<div class="row"><button id="prev">이전</button><button id="next">다음</button><button id="zoom" class="q" aria-pressed="false">크게 보기</button></div></nav></div>
+<dialog id="lap" aria-label="책 속의 책: 윤영이의 노트북"><h3>책 속의 책<small>윤영이의 노트북을 누르면 열리고 닫혀요</small></h3>
+<button id="pc" aria-label="노트북 열고 닫기"><img src="p/f3.webp" alt="노트북 자판: 키보드입니다람쥐"><span id="lid"><img src="p/f1.webp" alt="노트북 겉면: 비밍공"><img src="p/f2.webp" alt="커리어넷 직업흥미검사 결과지. 1순위 현실형, 2순위 관습형"></span></button>
+<div class="row"><button id="lapx" class="q">책으로 돌아가기</button></div></dialog>
+<script>{
+// 책 목록. n=쪽수(표지 포함), dir: v=위로 넘김 h=옆으로 넘김, r=가로/세로 비율, head=표지 밖으로 나온 그림
+const books=[
+ {id:'b1',t:'나만의 진로책',who:'',n:15,dir:'v',r:.75},
+ {id:'b2',t:'나의 진로 잡지',who:'1110 최아림',n:15,dir:'h',r:.75},
+ {id:'b3',t:'나의 꿈',who:'유지후',n:13,dir:'v',r:.75},
+ {id:'b4',t:'It’s me!',who:'1204 부서아',n:15,dir:'v',r:.75},
+ {id:'b5',t:'나만의 진로책',who:'1104 김영미',n:13,dir:'v',r:.75},
+ {id:'b6',t:'나만의 진로책',who:'1123 이상헌',n:15,dir:'h',r:4/3,head:1},
+ {id:'b7',t:'고새록의 모든 것',who:'1301 고새록',n:15,dir:'v',r:.75},
+ {id:'b8',t:'EVERYTHING',who:'1209 하지민',n:14,dir:'h',r:.75},
+ {id:'b9',t:'혜주의 모든 것',who:'1206 우혜주',n:16,dir:'h',r:4/3},
+ {id:'b10',t:'하랑이의 대한 정보',who:'1203 김하랑',n:13,dir:'h',r:.75},
+ {id:'b11',t:'나만의 진로책',who:'1119 양서준',n:13,dir:'v',r:.75},
+ {id:'b12',t:'나의 진로책',who:'1109 조민하',n:15,dir:'h',r:.75},
+ {id:'b13',t:'다솔이의 대한 것!',who:'1111 홍다솔',n:15,dir:'v',r:.75},
+ {id:'b14',t:'김예주',who:'1202 김예주',n:15,dir:'v',r:.75},
+ {id:'b15',t:'모여봐요 준영이의 숲',who:'1302 김준영',n:13,dir:'v',r:.75},
+ // 새 책은 네 쪽을 한 장에 담은 그림(p/번호-장.webp)을 쓴다: pk
+ {id:'b16',t:'나의 진로에 대한 것',who:'',n:15,dir:'v',r:4/3,pk:16},
+ {id:'b17',t:'수빈이의 진로잡지',who:'1307 이수빈',n:15,dir:'v',r:.75,pk:17},
+ {id:'b18',t:'김주원의 진로노트',who:'1318 김주원',n:15,dir:'v',r:.75,pk:18},
+ {id:'b19',t:'진우의 진로잡지',who:'1327 이진우',n:15,dir:'h',r:4/3,pk:19},
+ {id:'b20',t:'한비의 진로잡지',who:'1210 김한비',n:15,dir:'v',r:.75,pk:20},
+ {id:'b21',t:'Who? 이건민',who:'1326 이건민',n:15,dir:'v',r:.75,pk:21},
+ {id:'b22',t:'연두의 꿈',who:'1309 이연두',n:15,dir:'v',r:.75,pk:22},
+ {id:'b23',t:'2026 이재이 백과사전',who:'1208 이재이',n:15,dir:'v',r:.75,pk:23},
+ {id:'b24',t:'이봄에 대하여',who:'1207 이봄',n:15,dir:'h',r:4/3,pk:24},
+ {id:'b25',t:'수린이의 모든 것들',who:'1310 임수린',n:16,dir:'h',r:4/3,pk:25},
+ {id:'b26',t:'김가빈',who:'1113 김가빈',n:15,dir:'h',r:.75,pk:26},
+ {id:'b27',t:'유주에게서 살아남기',who:'1201 강유주',n:16,dir:'h',r:.75,pk:27},
+ {id:'b28',t:'윤영이 헌터',who:'1303 노윤영',n:15,dir:'v',r:.75,pk:28},
+ {id:'b29',t:'돈 많은 유명 물리학자',who:'1115 김호연',n:15,dir:'h',r:.75,pk:29},
+ {id:'b30',t:'아인이의 진로 보고서',who:'1324 유아인',n:15,dir:'h',r:4/3,pk:30},
+ {id:'b31',t:'언젠간 슬기로울 은유의 생활',who:'1306 오은유',n:15,dir:'v',r:.75,pk:31},
+ {id:'b32',t:'함지우 진로잡지',who:'1212 함지우',n:16,dir:'h',r:4/3,pk:32},
+ {id:'b33',t:'환이의 진로책',who:'1116 김환',n:15,dir:'h',r:.75,pk:33}];
+const colors=['#dd7762','#f3c65a','#a9d3dc','#8bb07b','#fbf6ea','#e9b9ab','#c9523c','#f3c65a','#a9d3dc'];
+const N=12,$=i=>document.getElementById(i),root=document.documentElement,calm=matchMedia('(prefers-reduced-motion:reduce)');
+const book=$('book'),leaf=$('leaf'),stage=$('stage'),top_=$('top'),bot=$('bot');
+let bk=null,last=0,cur=0,W=0,H=0,L=0,fl=null,big=false,queue=null;
+const url=i=>bk.pk?`p/${bk.pk}-${i>>2}.webp`:`${bk.id}/p${String(i).padStart(2,'0')}.webp`,hz=()=>bk.dir=='h';
+
+// 한 장을 띠 12개로 나눠 휘어지게 만든다
+const strips=[];let host=leaf;
+for(let i=0;i<N;i++){const s=document.createElement('div');s.className='s'+(i==N-1?' last':'');s.innerHTML='<div class="f a"></div><div class="f b"></div>';host.append(s);host=s;strips.push(s)}
+
+const bg=(e,i)=>{const on=i>=0&&i<bk.n;e.style.visibility=on?'':'hidden';if(on)img(e,i);hd(e,i)};
+const img=(e,i)=>{e.style.backgroundImage=`url(${url(i)})`;const c=bk.pk?i&3:0,s=e.style;s.setProperty('--ox',`calc(var(--w)*${-(c&1)})`);s.setProperty('--oy',`calc(var(--h)*${-(c>>1)})`);s.setProperty('--bz',!bk.pk?'var(--w) var(--h)':`calc(var(--w)*2) calc(var(--h)*${bk.n-(i&~3)>2?2:1})`)};
+const hd=(e,i)=>e.style.setProperty('--hd',bk.head&&i<2?`url(${bk.id}/${i?'headb':'head'}.webp)`:'none');
+function size(){
+  if(!bk)return;
+  const aw=stage.clientWidth-(big?0:8),ah=stage.clientHeight-24,h=hz();
+  if(big)W=h?Math.min(root.clientWidth-52,bk.r>1?760:600):Math.min(aw,600);
+  else W=h?Math.min(aw/2,(ah/(1+(bk.head?.21:0)))*bk.r):Math.min(aw-16,ah/2*bk.r);
+  W=Math.max(90,Math.floor(W/N)*N);H=Math.round(W/bk.r/N)*N;L=h?W:H;
+  for(const[k,v]of Object.entries({w:W,h:H,st:L/N,r:Math.min(W,H)*.055,bw:h?2*W:W,bh:h?H:2*H}))root.style.setProperty('--'+k,v+'px');
+  strips.forEach((s,i)=>{const p=[-i*L/N,-(N-1-i)*L/N];[0,1].forEach(j=>{const f=s.children[j];f.style.setProperty(h?'--px':'--py',p[j]+'px');f.style.setProperty(h?'--py':'--px','0px');f.style.setProperty('--hx',h?p[j]+'px':'0')})});
+  rest();
+}
+// 윤영이 헌터(b28) 네 번째 쪽에 붙은 노트북
+const hot=document.createElement('button');hot.id='pop';hot.hidden=true;hot.innerHTML='<b>눌러서 열어 보세요!</b>';hot.setAttribute('aria-label','책 속의 책, 노트북 열어 보기');bot.append(hot);bot.style.overflow='visible';
+const pop=on=>{hot.hidden=!on};
+for(const e of['pointerdown','pointerup'])hot.addEventListener(e,x=>x.stopPropagation());
+let lt=0;hot.onclick=e=>{e.stopPropagation();$('lap').classList.remove('on');$('lap').showModal();clearTimeout(lt);lt=setTimeout(()=>{swish();$('lap').classList.add('on')},700)};
+$('pc').onclick=()=>{clearTimeout(lt);swish();$('lap').classList.toggle('on')};$('lapx').onclick=()=>{clearTimeout(lt);$('lap').close()};
+const pile=(n,d)=>{const x=k=>hz()?`${k}px 0`:`0 ${k}px`;return Array.from({length:n},(_,i)=>`${x(d*(i+1)*1.5)} 0 ${i%2?'#fff':'#d9d2c2'}`).concat(`0 ${hz()?8:n*1.5+8}px 22px #1a174055`).join()};
+const shift=o=>{const v=big?0:L/2*o;return hz()?`translateX(${v}px)`:`translateY(${v}px)`}; // 덮인 책은 가운데로
+const off=c=>c==0?-1:c==last&&bk.n%2==0?1:0;
+function rest(){
+  leaf.style.display='none';
+  bg(top_,cur?2*cur-1:-1);bg(bot,2*cur);
+  if(cur>0&&bk.head)hd(top_,1);
+  top_.style.setProperty('--s',0);bot.style.setProperty('--s',0);
+  top_.style.boxShadow=pile(cur,-1);bot.style.boxShadow=pile(last-cur+1,1);
+  $('fold').style.opacity=off(cur)?0:1;book.style.transform=shift(off(cur));
+  pop(bk.id=='b28'&&cur==2);$('prev').disabled=!cur;$('next').textContent=cur==last?'처음으로':'다음';
+  [...$('bricks').children].forEach((b,i)=>b.setAttribute('aria-current',i==cur));
+}
+// 종이 넘기는 소리: 실제 책 녹음, Kenney RPG Audio (CC0), 세 가지를 번갈아
+let ac=null,buf=null,mute=false,sn=0;
+const wake=()=>{if(!ac){const C=window.AudioContext||window.webkitAudioContext;if(!C)return;ac=new C();fetch('p/flip3.mp3').then(r=>r.arrayBuffer()).then(b=>ac.decodeAudioData(b)).then(b=>buf=b).catch(()=>{})}if(ac.state!='running')ac.resume().catch(()=>{})};
+for(const e of['pointerdown','pointerup','click','keydown'])addEventListener(e,wake,true);
+const swish=()=>{if(mute||!ac||!buf)return;const s=ac.createBufferSource(),g=ac.createGain();s.buffer=buf;s.playbackRate.value=.94+Math.random()*.12;g.gain.value=.9;s.connect(g).connect(ac.destination);s.start(0,(sn++%3)*.8,.76)};
+$('snd').onclick=()=>{mute=!mute;$('snd').textContent=mute?'소리 켜기':'소리 끄기'};
+function begin(from,to){pop(false);swish();
+  const lo=Math.min(from,to),hi=Math.max(from,to);
+  fl={lo,hi,to,fwd:to>from,p:to>from?0:1};
+  bg(top_,lo?2*lo-1:-1);bg(bot,2*hi);if(lo&&bk.head)hd(top_,1);
+  strips.forEach(s=>{const[a,b]=s.children;img(a,2*lo);img(b,2*hi-1);hd(a,2*lo);hd(b,2*hi-1)});
+  leaf.style.display='';draw(fl.p);
+}
+function draw(p){
+  fl.p=p=Math.max(0,Math.min(1,p));
+  const curl=78*Math.sin(2*Math.PI*p),base=180*p,h=hz();let a=base;
+  strips.forEach((s,i)=>{
+    const d=i?curl/N:base;if(i)a+=d;
+    s.style.transform=h?`rotateY(${-d}deg)`:`rotateX(${d}deg)`;
+    const t=Math.sin(Math.max(0,Math.min(180,a))*Math.PI/180);
+    s.children[0].style.setProperty('--s',(t*.3).toFixed(3));s.children[1].style.setProperty('--s',(t*.16).toFixed(3));
+  });
+  const m=Math.sin(Math.PI*p),o=off(fl.lo)*(1-p)+off(fl.hi)*p;
+  bot.style.setProperty('--s',((1-p)*m*.32).toFixed(3));top_.style.setProperty('--s',(p*m*.28).toFixed(3));
+  $('fold').style.opacity=1-Math.abs(o);book.style.transform=shift(o);
+}
+function settle(done){
+  const f=fl,a=f.p,b=(done?f.fwd:!f.fwd)?1:0,T=calm.matches?1:Math.max(220,Math.abs(b-a)*(queue==null?850:380)),t0=performance.now();
+  requestAnimationFrame(function step(t){
+    if(fl!=f)return;
+    const k=Math.max(0,Math.min(1,(t-t0)/T)),e=a>.02&&a<.98?1-(1-k)**2.2:k<.5?2*k*k:1-2*(1-k)**2;
+    draw(a+(b-a)*e);
+    if(k<1)return requestAnimationFrame(step);
+    if(done)cur=f.to;
+    fl=null;rest();if(big&&hz())stage.scrollTo({left:cur?0:W,behavior:'smooth'});
+    if(queue!=null){if(queue==cur)queue=null;else go(queue)}
+  });
+}
+function go(to){
+  if(!bk||to<0||to>last||to==cur&&!fl)return;
+  if(fl){queue=to;return}
+  queue=Math.abs(to-cur)>1?to:null;
+  begin(cur,cur+Math.sign(to-cur));settle(true);
+}
+// 손가락·마우스로 끌기
+let dn=null;const at=e=>hz()?e.clientX:e.clientY;
+book.addEventListener('pointerdown',e=>{
+  if(fl||e.button)return;const r=book.getBoundingClientRect();
+  dn={y:e.clientY,x:e.clientX,s:at(e),fwd:cur==0?true:at(e)>(hz()?r.left:r.top)+L,l:at(e),lt:e.timeStamp,v:0};
+  if(!big)try{book.setPointerCapture(e.pointerId)}catch{}
+});
+book.addEventListener('pointermove',e=>{
+  if(!dn||big)return;const d=dn.s-at(e);
+  if(!dn.on){if(Math.abs(d)<6)return;const to=cur+(d>0?1:-1);if(to<0||to>last||fl){dn=null;return}
+    dn.on=true;dn.fwd=d>0;begin(cur,to)}
+  dn.v=(dn.l-at(e))/Math.max(1,e.timeStamp-dn.lt);dn.l=at(e);dn.lt=e.timeStamp;
+  const k=d/(L*1.5);draw(dn.fwd?k:1+k);
+});
+const up=e=>{
+  const d=dn;dn=null;if(!d)return;
+  if(d.on){if(!fl)return;const m=d.fwd?fl.p:1-fl.p,v=d.fwd?d.v:-d.v;settle(e.type!='pointercancel'&&(m>.35||v>.35&&m>.03))}
+  else if(e.type=='pointerup'&&Math.hypot(e.clientX-d.x,e.clientY-d.y)<8)go(cur+(d.fwd?1:-1));
+};
+book.addEventListener('pointerup',up);book.addEventListener('pointercancel',up);
+
+function zoom(v){big=v;root.classList.toggle('big',v);$('zoom').textContent=v?'한눈에 보기':'크게 보기';$('zoom').setAttribute('aria-pressed',v)}
+function open(b){
+  fl=null;queue=null;pop(false);if($('lap').open)$('lap').close();zoom(false);bk=b;cur=0;last=b?Math.floor(b.n/2):0;
+  if(!b)return;
+  stage.className=b.dir;$('title').textContent=b.t;$('label').textContent=b.who;
+  $('bricks').innerHTML=Array.from({length:last+1},(_,i)=>`<button aria-label="${i?i+'번째 펼친 면':'표지'}" style="--c:${colors[i%colors.length]}"><i></i></button>`).join('');
+  for(let i=0;i<b.n;i+=b.pk?4:1)new Image().src=url(i);
+  scrollTo(0,0);size();
+}
+// 전시회 페이지(../index.html)가 #b1 같은 책 번호로 연다
+const route=()=>open(books.find(b=>'#'+b.id==location.hash)||books[0]),shut=()=>parent.postMessage('book:close','*');
+addEventListener('hashchange',route);
+$('back').onclick=shut;
+$('bricks').onclick=e=>{const b=e.target.closest('button');if(b)go([...$('bricks').children].indexOf(b))};
+$('prev').onclick=()=>go(cur-1);
+$('next').onclick=()=>go(cur==last?0:cur+1);
+$('zoom').onclick=()=>{if(fl)return;zoom(!big);size();if(big&&hz())stage.scrollLeft=cur?0:W;scrollTo(0,big&&!hz()&&!cur?book.offsetTop+H-10:0)};
+addEventListener('keydown',e=>{if(!bk||$('lap').open)return;if(e.key=='Escape')shut();if(e.key=='ArrowRight'||e.key=='PageDown'||e.key=='ArrowUp'&&!big){e.preventDefault();go(cur+1)}if(e.key=='ArrowLeft'||e.key=='PageUp'||e.key=='ArrowDown'&&!big){e.preventDefault();go(cur-1)}});
+addEventListener('resize',()=>{if(!fl)size()});
+route();
+}</script></body></html>
