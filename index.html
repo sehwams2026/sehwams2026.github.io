@@ -401,7 +401,7 @@ const show=(m,i,j)=>{const d=`data-w="${i}" data-m="${j}"`,alt=m.alt||m.t||m.n||
  /* 이름을 모르는 작품은 비워 두되 옆 작품과 줄은 맞춘다 */
  return m.n||m.video||kind[i]!=='lab'&&works[i].media.some(x=>x.n)?`<div class="named${m.po?' po':''}">${b}<p>${tag(m)||'&nbsp;'}</p></div>`:b};
 /* 전시실 그리기: 주소 #미술과목/작품번호/반 */
-const draw=(r,wi,cl)=>{const mine=works.map((w,i)=>i).filter(i=>works[i].s===r.s),i=mine.includes(wi)?wi:mine[0],w=works[i],heads=w.media.filter(m=>m.head).map(m=>m.head);
+const draw=(r,wi,cl)=>{const mine=works.map((w,i)=>i).filter(i=>works[i].s===r.s).sort((a,b)=>(b===9)-(a===9)),i=mine.includes(wi)?wi:mine[0],w=works[i],heads=w.media.filter(m=>m.head).map(m=>m.head);
  let h=-1;const list=w.media.map((m,j)=>{if(m.head){h++;return ''}return heads.length&&h!==cl?'':show(m,i,j)}).join('');
  const n=rooms[(rooms.indexOf(r)+1)%rooms.length],el=$('room');
  el.className=`r-${r.k} w${i}`;
