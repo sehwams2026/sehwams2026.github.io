@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex"><meta property="og:title" content="2026학년도 세화중학교 교육활동 전시회"><meta property="og:description" content="2026. 12. 28.(월) – 2027. 1. 5.(화), 본교 2층 월랑학습관">
+<title>교육활동 전시회</title>
+<meta name="description" content="세화중학교 교육활동 전시회의 온라인 전시관. 흰 도화지에 크레파스로 그린 영화 슬레이트, 저글링하는 아이, 팔레트, 등대, 지구, 책, 플라스크 그림 가운데 하나를 누르면 음악, 체육, 미술, 사회, 도덕, 진로와직업, 과학 전시실로 들어간다. 학생 작품을 크게 보고, 뮤직비디오를 재생하고, 진로책을 넘겨 볼 수 있다.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poor+Story&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light;--bg:#fffefa;--ink:#40342c;--key:#2f4a9c}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:#fffefa;color:var(--ink);font:16px/1.6 "Noto Sans KR","Apple SD Gothic Neo",sans-serif;overflow-x:clip;word-break:keep-all;-webkit-tap-highlight-color:transparent}
+h1,h2,p{margin:0;font-weight:400}button{color:inherit;font:inherit;cursor:pointer;border:0;padding:0;background:none}
+:focus-visible{outline:3px dashed var(--key);outline-offset:4px}
+img,video{display:block;width:100%}[hidden]{display:none!important}
+
+/* 첫 화면: 흰 도화지 한 장 */
+#home{min-height:max(100dvh,580px);display:flex;flex-direction:column;align-items:center;overflow:hidden}
+h1{display:flex;flex-direction:column;align-items:center;gap:1.2vh;padding-top:clamp(18px,4vh,44px)}
+h1 img{height:clamp(52px,9.4vh,92px);width:auto}h1 .t0{height:auto;width:min(66vw,270px)}
+#home>p{margin-top:clamp(8px,1.6vh,16px);text-align:center;font-size:min(17px,3.75vw);line-height:1.5;color:#6d5f54;white-space:nowrap}
+#rooms{flex:1 0 auto;width:100%;max-width:470px;display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:clamp(5px,1.4vh,18px) 0;padding:0 8px}
+#rooms button{width:33.33%;transition:transform .18s}#rooms button:hover{transform:translateY(-4px) rotate(-1.5deg)}
+#rooms button:nth-child(-n+2),#rooms button:nth-child(n+6){width:38%}
+#rooms img{height:clamp(62px,11.2vh,120px);object-fit:contain}
+#rooms b{display:block;margin-top:2px;font:400 clamp(18px,3vh,22px)/1.25 "Poor Story","Noto Sans KR",sans-serif;text-align:center}
+#land{height:max(20.9vw,clamp(84px,15vh,190px));object-fit:cover;object-position:50% 100%;flex:none}
+@media(min-width:800px){h1{flex-flow:row wrap;justify-content:center;gap:14px 26px}h1 .t0{width:380px;margin:0 calc(50% - 190px)}#home>p{font-size:21px;line-height:1.55}h1 img{height:clamp(64px,12vh,104px)}#rooms{max-width:1120px;flex-wrap:nowrap}#rooms button,#rooms button:nth-child(n){width:14.28%}#rooms img{height:clamp(96px,19vh,150px)}#rooms b{font-size:24px}}
+
+/* 전시실 공통 */
+#room{min-height:100%;background:var(--bg);display:flex;flex-direction:column}
+.go{animation:in .35s ease-out}@keyframes in{from{opacity:0}}
+.back{position:sticky;top:0;z-index:3;align-self:flex-start;margin:0 0 -50px;min-height:50px;padding:0 18px;font:400 20px "Poor Story",sans-serif;background:var(--bg);border-radius:0 0 16px 0}
+.stage{width:100%;max-width:760px;margin:0 auto;padding-top:46px}
+@media(min-width:760px){.stage{-webkit-mask:linear-gradient(90deg,#0000,#000 9%,#000 91%,#0000);mask:linear-gradient(90deg,#0000,#000 9%,#000 91%,#0000)}}
+.head{padding:20px 14px 0;text-align:center}
+.head h2{font:400 clamp(30px,8vw,46px)/1.2 "Poor Story","Noto Sans KR",sans-serif;color:var(--key)}
+.head h2 small{display:inline-block;margin-left:.3em;font:inherit;color:#a08c7a;white-space:nowrap}
+/* 폰에서는 제목이 끊기지 않게 학년을 작게 */
+@media(max-width:699px){.head h2 small{margin-left:.2em;font:400 15px/1.3 "Noto Sans KR",sans-serif;color:#7d6e62;vertical-align:.2em}}.head .note{font-size:clamp(16px,4.3vw,20px);margin-top:8px}
+.head h2,.head p{text-wrap:balance;word-break:keep-all}.head h2 span{display:inline-block;max-width:100%}.head p+p{margin-top:0}.head p{margin-top:5px;font-size:15px;color:#6d5f54}
+.intro{max-width:620px;margin:12px auto 10px}.head .intro p:last-child{white-space:nowrap}.head .intro p{font-size:min(16px,calc((100vw - 30px)/24.6));line-height:1.7;color:var(--ink);text-wrap:balance}.head .intro p+p{margin-top:6px}
+@media(min-width:960px){.intro{max-width:none}.head .intro p{white-space:nowrap;font-size:17px}}
+.tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;padding:16px 14px 0}
+.tabs button{--c:var(--key);min-height:46px;padding:4px 16px;border-radius:23px;font:400 19px/1.25 "Poor Story",sans-serif;color:var(--c);background:color-mix(in srgb,var(--c) 15%,#fff)}
+.tabs button[aria-pressed=true]{background:var(--c);color:#fff}
+.class{flex-wrap:nowrap}.class button{flex:0 1 150px;font-size:21px;padding:4px 4px;white-space:nowrap}.class button:nth-child(1){--c:#cf4a35}.class button:nth-child(2){--c:#2f7f4c}.class button:nth-child(3){--c:#2f62ac}
+main{flex:1;width:100%;max-width:1120px;margin:auto;padding:26px 18px 40px}
+.r-job .next{padding-top:34px}.next{display:flex;justify-content:center;gap:8px;padding:0 16px 40px}
+.next button{min-height:48px;padding:0 18px;font:400 21px "Poor Story",sans-serif}.next button:last-child{color:var(--key);background:url(v12/ul.webp) 50% 92%/calc(100% - 26px) 11px no-repeat}
+.r-music{--bg:#fff8f4;--key:#b3392a}.r-pe{--bg:#fff9ef;--key:#a35a12}.r-art{--bg:#fffefa;--key:#2f4a9c}.r-soc{--bg:#f3fafc;--key:#1f6d96}.r-eth{--bg:#f6fbf0;--key:#3d742f}.r-job{--bg:#fffaf0;--key:#8f4a1c}.r-sci{--bg:#f4f8fe;--key:#2f62ac}
+
+/* 작품: 틀 없이 작품만, 이름은 아래에 글씨로 */
+.pics{display:grid;gap:30px 18px;grid-template-columns:repeat(auto-fill,minmax(min(200px,42%),1fr))}
+.pics button{display:block;width:100%;position:relative;cursor:zoom-in}
+.pics img{box-shadow:0 1px 5px #40342c33}
+.pics p{padding-top:9px;font-size:15px;line-height:1.4;font-weight:500;text-align:center}.pics p span{color:#8b7c70;font-weight:400;margin-right:5px}
+.play::after{content:"";position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px;border-radius:50%;background:#fffefae8 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Cpath d='M17 13v18l15-9z' fill='%2340342c'/%3E%3C/svg%3E")}
+.circle img,.free img{box-shadow:none;filter:drop-shadow(0 2px 3px #40342c33)}.free{align-items:center}.free img{max-height:270px;object-fit:contain}
+.sheet img{aspect-ratio:5/7;object-fit:cover}.wide{grid-template-columns:repeat(auto-fit,minmax(min(330px,100%),1fr));gap:34px 28px}
+/* 가로끼리 · 세로끼리 같은 크기 */
+.info{grid-template-columns:repeat(2,minmax(0,1fr));max-width:900px;margin:auto}.info>div{grid-column:1/-1}.info>.po{grid-column:auto}.info img{aspect-ratio:1.45;object-fit:fill}.info .po img{aspect-ratio:.692}
+@media(min-width:700px){.info>div{grid-column:auto}}
+/* 맨홀뚜껑: 크고 작은 물방울이 모인 모양 */
+.bubble{display:block;position:relative}.bubble button{position:absolute;border-radius:50%;transform:translate(var(--x,0),var(--y,0));transition:transform .55s cubic-bezier(.3,1.7,.5,1);touch-action:manipulation}
+.bubble img{border-radius:50%;box-shadow:none;filter:drop-shadow(0 5px 8px #40342c45);transition:transform .5s cubic-bezier(.3,1.9,.45,1),filter .3s}
+.cut button{border-radius:14px}.cut img{border-radius:0;filter:drop-shadow(0 3px 5px #40342c40)}.bubble .on{z-index:3}.bubble .on img{transform:scale(var(--k,1.16));filter:drop-shadow(0 16px 22px #40342c66);animation:bob .75s ease-out}
+@keyframes bob{0%{scale:1 1}28%{scale:1.09 .93}50%{scale:.95 1.06}72%{scale:1.03 .98}100%{scale:1 1}}
+/* 소리 없는 미리보기 */
+.pics video{aspect-ratio:9/16;object-fit:cover;background:#e9e2d8;box-shadow:0 1px 5px #40342c33}.lab>.named video{aspect-ratio:16/9}
+/* 글이 많은 포스터: 컴퓨터에서 세 작품씩 크게 */
+@media(min-width:700px){.three{grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 24px}}
+.face{grid-template-columns:repeat(auto-fit,minmax(min(230px,30%),1fr));gap:12px}
+.tall{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.tall img{aspect-ratio:9/16;object-fit:cover}
+.mobile{grid-template-columns:repeat(2,minmax(0,1fr));max-width:720px;margin:auto}.mobile img{aspect-ratio:9/16;object-fit:cover}.mobile>button img{aspect-ratio:3/4}
+.lab{grid-template-columns:repeat(2,minmax(0,1fr))}.lab>.named{grid-column:1/-1}.lab>.named img{aspect-ratio:16/9;object-fit:cover}.lab>button img{aspect-ratio:4/3;object-fit:cover}
+.lp{grid-template-columns:repeat(auto-fill,minmax(min(230px,42%),1fr))}.lp button{cursor:pointer;align-self:start}.lp .sl{position:relative}.lp img{aspect-ratio:16/9;object-fit:cover}
+@media(min-width:760px){.lp{grid-template-columns:repeat(3,minmax(0,1fr));gap:38px 26px}}
+.im{display:block;aspect-ratio:16/9;background-color:#e9dfd0;border-radius:inherit}
+.lp .t{padding-top:8px;font:400 19px/1.25 "Poor Story",sans-serif;text-align:left;text-wrap:balance}.lp p{padding-top:1px;font-size:14px;font-weight:400;text-align:left;color:#7d6e62}.lp .medal{position:absolute;right:-5px;top:-8px;width:clamp(35px,9.2vw,46px);height:auto;aspect-ratio:auto;box-shadow:none;filter:drop-shadow(0 2px 3px #40342c66);z-index:1}
+@media(min-width:760px){.lp .t{font-size:23px}.lp p{font-size:16px}.lp .medal{width:58px}}
+.r-job main{max-width:none;padding:0;margin-top:26px;background:#f7e6bf;padding:14px 0 14px}
+.shelf{gap:0;grid-template-columns:repeat(3,minmax(0,1fr));align-items:end}.shelf button{cursor:pointer;padding:12px 9px 0}.shelf img{height:clamp(130px,37vw,220px);object-fit:contain;object-position:50% 100%;box-shadow:none;filter:drop-shadow(2px 2px 3px #40240f77)}
+.shelf button{border-bottom:11px solid #a5662f;box-shadow:0 4px 0 #7a4520}
+.shelf i{height:15px;margin-bottom:48px;background:linear-gradient(#a5662f 11px,#7a4520 0)}.shelf .g5{display:none}
+.shelf p{height:52px;padding:12px 4px 0;font-size:14px;font-weight:400;line-height:1.35;color:#65564a;text-wrap:balance}.shelf .named p span{color:inherit;margin-right:4px}
+@media(min-width:800px){.shelf .g3{display:none}.shelf .g5{display:block}.r-job main{padding:14px 0 14px}.shelf{grid-template-columns:repeat(5,minmax(0,1fr))}}
+/* 전도테이프 카드: 불빛이 천천히 켜졌다 꺼진다 */
+.lit{display:block;position:relative;aspect-ratio:1000/1414;overflow:hidden;background-repeat:no-repeat}.lit.w{aspect-ratio:1414/1000}
+.lit i{position:absolute;inset:0;background:#1b1a45;opacity:0;animation:dim var(--t,3.6s) ease-in-out var(--w,0s) infinite}
+.lit b{position:absolute;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;opacity:0;background:radial-gradient(closest-side,#fff 0 9%,color-mix(in srgb,var(--g) 55%,#fff) 17%,color-mix(in srgb,var(--g) 85%,#0000) 34%,color-mix(in srgb,var(--g) 38%,#0000) 58%,#0000);animation:glow var(--t,3.6s) ease-in-out var(--w,0s) infinite}
+@keyframes glow{0%,14%,100%{opacity:0;transform:translate(-50%,-50%) scale(.75)}42%,66%{opacity:1;transform:translate(-50%,-50%) scale(1.12)}}@keyframes dim{0%,12%,100%{opacity:0}45%,66%{opacity:.17}}
+/* 카드: 크고 작은 네모를 빈틈없이 맞춘다 */
+.mosaic{display:block;position:relative}.mosaic>div{position:absolute;transform:translate(var(--x,0),var(--y,0));transition:transform .55s cubic-bezier(.3,1.7,.5,1);touch-action:manipulation}.mosaic p{height:34px;padding-top:7px;white-space:nowrap;overflow:hidden}
+.mosaic .lit{border-radius:5px;box-shadow:0 2px 7px #1b1a4530;transition:transform .5s cubic-bezier(.3,1.9,.45,1),box-shadow .3s}.mosaic .on{z-index:3}.mosaic .on .lit{transform:scale(1.07);box-shadow:0 14px 28px #1b1a4555;animation:bob .75s ease-out}.mosaic .on p{opacity:0}
+#pan .lit{--t:3.2s!important;margin:auto;width:min(100vw,(100dvh - 104px)*.707)}#pan .lit.w{width:min(100vw,(100dvh - 104px)*1.414)}#pan:has(.lit){display:grid;align-items:center}#pan .lit.in{width:max(200vw,1100px)}#pan:has(.lit.in){display:block}
+@media(prefers-reduced-motion:reduce){.lit b{opacity:1}.lit i{opacity:.1}}
+.soon{text-align:center;color:#6d5f54}
+
+/* 배경음악 막대 */
+#bgm{position:fixed;left:50%;bottom:calc(10px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:20;width:min(340px,calc(100vw - 40px));height:26px;display:grid;grid-template-columns:20px auto minmax(0,1fr);gap:0 8px;align-items:center;padding:0 14px 0 6px;border-radius:13px;background:#fffefaf0;box-shadow:0 0 0 1px #40342c40;color:#40342c}
+#bgm button{position:relative;width:20px;height:26px;padding:0;background:none}#bgm button::after{content:"";position:absolute;inset:-9px -10px -9px -14px}#bgm svg{display:block;width:14px;height:14px;margin:auto;fill:#e4573d}
+#bgm p{font:400 14px/1 "Poor Story","Noto Sans KR",sans-serif;white-space:nowrap;margin:0}
+#bgm input{-webkit-appearance:none;appearance:none;width:100%;height:26px;margin:0;background:linear-gradient(90deg,#e4573d var(--p,0%),#d9cdbd var(--p,0%)) 0 50%/100% 2px no-repeat;cursor:pointer}
+#bgm input::-webkit-slider-thumb{-webkit-appearance:none;width:8px;height:8px;border-radius:50%;background:#e4573d}#bgm input::-moz-range-thumb{width:8px;height:8px;border:0;border-radius:50%;background:#e4573d}
+@media(max-width:799px){#home{padding-bottom:52px}}@media(min-width:800px){#bgm{left:20px;bottom:20px;transform:none;width:300px}}#room{padding-bottom:104px}#cr{position:relative;margin:-92px 0 0;height:92px;padding:0 20px;text-align:center;font:400 12px/1.5 "Noto Sans KR",sans-serif;color:#7d6f62}#room[hidden]+#cr{display:none}#cr a{color:inherit}
+
+/* 크게 보기 */
+dialog{border:0;padding:0;background:#2b2420;color:#fffefa;width:100vw;height:100%;max-width:none;max-height:none}
+#read{background:#5a5da8;overflow:hidden}#read iframe{display:block;border:0;width:100%;height:100%}
+#pan,#mov{width:100%;height:calc(100% - 104px);object-fit:contain}#pan{overflow:auto}#big{height:100%;object-fit:contain;cursor:zoom-in}#pan.in #big{width:max(260%,1200px);height:auto;max-width:none;cursor:zoom-out}
+#who{height:40px;line-height:40px;text-align:center;font-weight:500;overflow:hidden}
+#box>div:last-child{height:64px;display:flex;justify-content:space-between;align-items:center;padding:0 12px}#box>div:last-child button{min-height:48px;padding:0 18px;font:400 20px "Poor Story",sans-serif}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<div id="home">
+<h1><img class="t0" src="v12/t0.webp" alt="2026학년도 세화중학교" width="820" height="110"><img src="v12/t1.webp" alt="교육활동" width="620" height="200"><img src="v12/t2.webp" alt="전시회" width="470" height="200"></h1>
+<p>2026. 12. 28.(월) – 2027. 1. 5.(화), <span>본교 2층 월랑학습관</span></p>
+<nav id="rooms" aria-label="전시실 고르기"></nav>
+<img id="land" src="v12/land.webp" alt="">
+</div>
+<div id="room" hidden></div><p id="cr">배경음악 피아노 소리: Salamander Grand Piano, Alexander Holm (<a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a>)</p>
+
+<div id="bgm" role="group" aria-label="배경음악"><button id="bp" aria-label="배경음악 재생"><svg viewBox="0 0 24 24"><path id="bi" d="M7 4v16l13-8z"/></svg></button><p>등굣길 산책</p><input id="bs" type="range" min="0" max="1000" value="0" aria-label="재생 위치"><audio id="ba" src="v17/song.mp3" loop preload="metadata"></audio></div>
+<dialog id="read" aria-label="진로책 넘겨 보기"></dialog>
+<dialog id="box" aria-label="작품 크게 보기"><div id="pan"><img id="big" alt=""></div><video id="mov" controls playsinline></video><p id="who"></p><div><button id="prev">이전</button><button id="shut">닫기</button><button id="next">다음</button></div></dialog>
+
+<script>{
+/* 작품 추가: media에 {img:"v2/01-1.jpg",alt:"설명",n:"1101 이름"} · {video:"a.mp4",poster:"a.jpg",n:"이름"} · {book:"b1",cover:"…"} */
+const works=[
+{s:'음악',g:'2학년',t:'AI 음악 창작 및 뮤직비디오 제작 프로젝트',cut:9,intro:['2학년 학생들이 AI를 활용해 &lt;제주&gt;를 주제로 직접 노래를 만들고, 스토리보드와 영상 장면을 구성하여 완성한 뮤직비디오입니다.','학생들의 개성과 상상력이 담긴 작품을 함께 감상해 보세요!'],media:[
+{head:"2학년 1반"},
+{song:"R7dXadKEvjz0W6bl",t:"물질하네",n:"2105 유혜인",sp:[1,0,7],best:1,video:"video/2105.mp4"},
+{song:"R7dXadKqvkV1W6bl",t:"가족과 비자림",n:"2121 강수지",sp:[1,1,7],best:1,video:"video/2121.mp4"},
+{song:"PVKBQO0oE8gMZj5x",t:"제주 바다",n:"2101 김예은",sp:[1,2,7],video:"video/2101.mp4"},
+{song:"lkDVaKDJbONyQPp9",t:"비자림",n:"2102 김주희",sp:[1,3,7],video:"video/2102.mp4"},
+{song:"0BA3ZpRMjOdXanPb",t:"친구와 함께한 추억",n:"2103 엘리사벳",sp:[1,4,7],video:"video/2103.mp4"},
+{song:"e9YpQNXRM4R7WxjM",t:"구좌 바다 이야기",n:"2104 심연서",sp:[1,5,7],video:"video/2104.mp4"},
+{song:"94PGWnL9LEoAQLRV",t:"제주함덕바다",n:"2107 이현지",sp:[1,6,7],video:"video/2107.mp4"},
+{song:"lkDVaKDJAqRGQPp9",t:"구좌읍이야기",n:"2108 정서진",sp:[1,7,7],video:"video/2108.mp4"},
+{song:"KxJvagRADJDLWAg0",t:"제주",n:"2109 고명재",sp:[1,8,7],video:"video/2109.mp4"},
+{song:"YDgnZeREK0VbWwrA",t:"제주바다쓰레기",n:"2110 고주현",sp:[1,9,7],video:"video/2110.mp4"},
+{song:"do3MQJdpq07OW15w",t:"해안도로 걷기",n:"2111 김단율",sp:[1,10,7],video:"video/2111.mp4"},
+{song:"x5A7arRJP4X0awr6",t:"섬",n:"2113 김승률",sp:[1,11,7],video:"video/2113.mp4"},
+{song:"O7A9QmRnXXVwZ6x3",t:"휘휘 바람이 되어",n:"2114 김시운",sp:[1,12,7],video:"video/2114.mp4"},
+{song:"L8KjW9BOwpYYaJbv",t:"그만해줘",n:"2115 김현준",sp:[1,13,7],video:"video/2115.mp4"},
+{song:"L8KjW9Bw3wxoaJbv",t:"제주어를 지켜줘",n:"2116 박찬",sp:[1,14,7],video:"video/2116.mp4"},
+{song:"j40PQD7Re1PYavXB",t:"제주한라산",n:"2117 서민수",sp:[1,15,7],video:"video/2117.mp4"},
+{song:"x5A7arRJ2oMDawr6",t:"제주어",n:"2118 신예찬",sp:[1,16,7],video:"video/2118.mp4"},
+{song:"mDRxWBKXmyjqajb1",t:"제주파도",n:"2119 안사홍",sp:[1,17,7],video:"video/2119.mp4"},
+{song:"v3w8ZwxdxkbkWN52",t:"옵서버스",n:"2120 이서준",sp:[1,18,7],video:"video/2120.mp4"},
+{head:"2학년 2반"},
+{song:"9kmlZV2xNmoEZpgV",t:"제주 바람이 분다",n:"2211 양재원",sp:[2,0,6],best:1,video:"video/2211.mp4"},
+{song:"PVKBQO0V476VZj5x",t:"아름다운 바다",n:"2205 송지효",sp:[2,1,6],best:1,video:"video/2205.mp4"},
+{song:"MbejW1KDx3gRQNkG",t:"평따",n:"2220 이도경",sp:[2,2,6],best:1,video:"video/2220.mp4"},
+{song:"Ae2Rav7628BzQnz4",t:"청센",n:"2218 최민욱",sp:[2,3,6],best:1,video:"v10/2218.mp4"},
+{song:"j40PQD7jvqVlavXB",t:"비자림",n:"2201 강소은",sp:[2,4,6],video:"video/2201.mp4"},
+{song:"x5m7aoRkDVjGWkAV",t:"sea side",n:"2202 고가빈",sp:[2,5,6],video:"video/2202.mp4"},
+{song:"PR3NWxyl2179ab0O",t:"오늘은 어디든",n:"2203 남희영",sp:[2,6,6],video:"video/2203.mp4"},
+{song:"Xb8YaLPmzoBEayn1",t:"Free by the Ocean",n:"2206 신지민",sp:[2,7,6],video:"video/2206.mp4"},
+{song:"XGyBQb38xnpgZL6K",t:"제주바다",n:"2207 오지연",sp:[2,8,6],video:"video/2207.mp4"},
+{song:"j40PQD7jOjpeavXB",t:"제주바다",n:"2208 한유진",sp:[2,9,6],video:"video/2208.mp4"},
+{song:"wKmOZ5KkEL6PazMA",t:"바다 앞에서",n:"2209 김동휘",sp:[2,10,6],video:"video/2209.mp4"},
+{song:"J24jalRkjk6lZ0A1",t:"청센 할아버지",n:"2210 김태혁",sp:[2,11,6],video:"video/2210.mp4"},
+{song:"J24jalRwPVdYZ0A1",t:"디저트 한판",n:"2212 여주찬",sp:[2,12,6],video:"video/2212.mp4"},
+{song:"YBl3Z2K2A2w6Wv16",t:"감귤",n:"2214 윤동건",sp:[2,13,6],video:"video/2214.mp4"},
+{song:"94PGWnLxXw8AQLRV",t:"제주바다",n:"2216 이준경",sp:[2,14,6],video:"video/2216.mp4"},
+{song:"goElQy5KMqmmQ3yY",t:"추억같은 한장의 사진",n:"2217 조예찬",sp:[2,15,6],video:"video/2217.mp4"},
+{song:"NvylWExkgrXOZ0OX",t:"제주에서의 한 장면",n:"2219 최현빈",sp:[2,16,6],video:"video/2219.mp4"},
+{song:"MxrmZYw4dLmzaGOq",t:"푸른 제주, 우리 함께",n:"2221 연제우",sp:[2,17,6],video:"video/2221.mp4"},
+{head:"2학년 3반"},
+{song:"kxodWG5n08m0QgP7",t:"제주 맛집",n:"2319 홍정우",sp:[3,0,7],best:1,video:"video/2319.mp4"},
+{song:"AL83WzvNe6jeW0Pg",t:"용암동굴의 기억",n:"2314 문진혁",sp:[3,1,7],best:1,video:"v10/2314.mp4"},
+{song:"E1P8aXrx0Y48ZwA9",t:"바람이 향하는 곳",n:"2317 이다온",sp:[3,2,7],best:1,video:"video/2317.mp4"},
+{song:"jpoxajRM3DB5abPE",t:"노란파도",n:"2320 안연우",sp:[3,3,7],best:1,video:"v10/2320.mp4"},
+{song:"YDgnZeREBMlpWwrA",t:"바다에서",n:"2301 강예린",sp:[3,4,7],video:"video/2301.mp4"},
+{song:"R7dXadKEBpnjW6bl",t:"친구들과 바다",n:"2302 김하윤",sp:[3,5,7],video:"video/2302.mp4"},
+{song:"R7dXadKGn0RjW6bl",t:"바다",n:"2303 김현아",sp:[3,6,7],video:"video/2303.mp4"},
+{song:"Ae2Rav7NzNbKQnz4",t:"바다에서",n:"2304 신혜인",sp:[3,7,7],video:"video/2304.mp4"},
+{song:"kxodWG5LNmgEQgP7",t:"MAKE JEJU",n:"2305 양다연",poster:"v10/p2305.webp",sp:[3,8,7],img:"v10/2305.webp"},
+{song:"mDRxWBKdP9rqajb1",t:"해변프렌드",n:"2306 오윤지",sp:[3,9,7],video:"video/2306.mp4"},
+{song:"4b3zaM6m0LJdQ2j7",t:"파도 넘어로",n:"2308 강이수",sp:[3,10,7],video:"video/2308.mp4"},
+{song:"LNV1Q7KBkr6rQmq3",t:"제주와 함께",n:"2310 고민석",sp:[3,11,7],video:"video/2310.mp4"},
+{song:"E1P8aXrxkdeeZwA9",t:"가고 싶은 카페",n:"2311 나누리",sp:[3,12,7],video:"video/2311.mp4"},
+{song:"YBl3Z2KezAnwWv16",t:"세화에서 함께",n:"2312 나단",sp:[3,13,7],video:"video/2312.mp4"},
+{song:"O7A9QmR6BLJEZ6x3",t:"바다보다새우",n:"2313 노서진",sp:[3,14,7],video:"video/2313.mp4"},
+{song:"lkDVaKDJMw3RQPp9",t:"I’m the 감귤",n:"2315 박라온",sp:[3,15,7],video:"video/2315.mp4"},
+{song:"PR3NWxyDvg71ab0O",t:"제주 바다 서핑",n:"2316 배상원",sp:[3,16,7],video:"video/2316.mp4"},
+{song:"lDK1ZRA7b5qDQJ9z",t:"여름 바다에서",n:"2318 이믿음",sp:[3,17,7],video:"video/2318.mp4"},
+{song:"dMA1W8K47rxjZ4OV",t:"제주",n:"2321 고동준",sp:[3,18,7],video:"video/2321.mp4"}]},
+{s:'사회',g:'',t:'우리가 만든 마을 관광지도',cut:'5 maps',media:[
+{img:"v8/02-1.webp",n:"1-3 이건민, 장원화",alt:"세화리 관광지도"},
+{img:"v8/02-3.webp",n:"1-1 김호연, 정시율",alt:"세화 관광지"},
+{img:"v8/02-2.webp",n:"1-3 이연두, 유아인",alt:"우도 마을지도"},
+{img:"v8/02-4.webp",n:"1-3 김준영, 이수빈",alt:"세화 관광지도"},
+{img:"v8/02-5.webp",n:"1-2 곽민규, 하지민, 권하람, 이재이",alt:"종달리 민까오단"},
+{img:"v8/02-6.webp",n:"1-3 김주원, 권호, 채율",alt:"올레길의 끝 종달리"},
+{img:"v8/02-7.webp",n:"1-2 강유주, 김예주, 김윤수, 오지환",alt:"함덕리"},
+{img:"v8/02-8.webp",n:"1-3 김준영, 이연두, 고새록, 고서진",alt:"자연과 사람이 함께 공존하는 구좌읍"}]},
+{s:'체육',g:'3학년 · 영상',t:'저글링 릴레이 챌린지',cut:4,media:[
+{video:"v16/j1.mp4",pv:"v16/q1.mp4",poster:"v16/j1.jpg",n:"3학년 1반"},
+{video:"video/juggling-2.mp4",pv:"v16/q2.mp4",poster:"v3/03-2p.jpg",n:"3학년 2반"},
+{video:"v16/j3.mp4",pv:"v16/q3.mp4",poster:"v16/j3.jpg",n:"3학년 3반"}]},
+{s:'도덕',g:'3학년',t:'환경 인포그래픽',cut:5,media:[
+{img:"v4/04-1.webp",n:"3102 고서은",alt:"편리함 뒤에 남겨진 플라스틱"},
+{img:"v4/04-3.webp",n:"3110 이연재",alt:"지금, 바다가 아프다."},
+{img:"v4/04-2.webp",n:"3103 권보은",alt:"바다의 목소리를 들어줘!",po:1},
+{img:"v4/04-4.webp",n:"3204 김민채",alt:"바다를 위협하는 오염물질",po:1}]},
+{s:'미술',g:'3학년',t:'맨홀뚜껑 디자인',cut:1,media:[
+{img:"v2/05-01r.webp",alt:"영국 우표 모음 맨홀뚜껑"},{img:"v2/05-02r.webp",alt:"그리스 바다와 배 맨홀뚜껑"},{img:"v2/05-03r.webp",alt:"일본 라멘과 도리이 맨홀뚜껑"},{img:"v2/05-04r.webp",alt:"러시아 곰과 아코디언 맨홀뚜껑"},{img:"v2/05-05r.webp",alt:"호주 오페라하우스 맨홀뚜껑"},{img:"v2/05-06r.webp",alt:"새와 꽃과 탑 맨홀뚜껑"},{img:"v2/05-07r.webp",alt:"그리스 산토리니 마을 맨홀뚜껑"},{img:"v2/05-08r.webp",alt:"프랑스 루브르와 개선문 맨홀뚜껑"},{img:"v2/05-09r.webp",alt:"이탈리아 피사의 사탑과 피자 맨홀뚜껑"},{img:"v2/05-10r.webp",alt:"스페인 사그라다 파밀리아 맨홀뚜껑"},{img:"v2/05-11r.webp",alt:"영국 타워브리지와 인물 맨홀뚜껑"},{img:"v2/05-12r.webp",alt:"한국 한복과 궁궐 맨홀뚜껑"},{img:"v2/05-13r.webp",alt:"프랑스 빵과 에펠탑 맨홀뚜껑"}]},
+{s:'미술',g:'2학년',t:'나만의 책거리',cut:3,media:[
+{img:"v2/06-11.webp",n:"2102 김주희",alt:"매화 꽃병과 토끼"},
+{img:"v2/06-01.webp",n:"2105 유혜인",alt:"꽃병과 토끼, 빵"},
+{img:"v2/06-19.webp",n:"2108 정서진",alt:"잉어와 수선화, 까치와 모니터"},
+{img:"v2/06-09.webp",n:"2121 강수지",alt:"매화와 까치, 갓"},
+{img:"v2/06-20.webp",n:"2201 강소은",alt:"호랑이와 매화, 갓"},
+{img:"v2/06-22.webp",n:"2202 고가빈",alt:"까치와 붓, 꽃병"},
+{img:"v2/06-13.webp",n:"2203 남희영",alt:"토끼와 붉은 해"},
+{img:"v2/06-05.webp",n:"2205 송지효",alt:"학과 연꽃, 알파벳"},
+{img:"v2/06-06.webp",n:"2207 오지연",alt:"사슴과 연꽃, 알파벳"},
+{img:"v2/06-23.webp",n:"2208 한유진",alt:"잉어와 국화, 갓"},
+{img:"v2/06-17.webp",n:"2211 양재원",alt:"용과 까치, 사슴"},
+{img:"v2/06-07.webp",n:"2212 여주찬",alt:"학과 연꽃, 갓"},
+{img:"v2/06-08.webp",n:"2217 조예찬",alt:"토끼와 복숭아, 수선화"},
+{img:"v2/06-02.webp",n:"2301 강예린",alt:"동백꽃과 까치, 갓"},
+{img:"v2/06-10.webp",n:"2303 김현아",alt:"잉어 두 마리와 수국"},
+{img:"v2/06-24.webp",n:"2304 신혜인",alt:"초록 용과 구름, 벚꽃"},
+{img:"v2/06-21.webp",n:"2306 오윤지",alt:"고양이와 연꽃, 나비"},
+{img:"v2/06-15.webp",n:"2308 강이수",alt:"거북이와 매화"},
+{img:"v2/06-12.webp",n:"2316 배상원",alt:"사슴과 보라색 꽃"},
+{img:"v2/06-16.webp",n:"2317 이다온",alt:"파란 용과 꽃병"},
+{img:"v2/06-18.webp",n:"2318 이믿음",alt:"초록 용과 꽃병"},
+{img:"v2/06-14.webp",n:"2319 홍정우",alt:"봉황과 붉은 꽃병"},
+{img:"v2/06-03.webp",n:"2320 안연우",alt:"잉어와 연꽃, 붓과 팔레트"},
+{img:"v2/06-04.webp",alt:"연꽃과 잉어, 케이크"}]},
+{s:'미술',g:'1학년',t:'환경 타이포그래픽 디자인',cut:2,media:[
+{img:"v2/07-17.webp",alt:"분리수거"},
+{img:"v2/07-16.webp",alt:"이산화탄소 나무"},
+{img:"v2/07-09.webp",alt:"지구 온난화 모래시계"},
+{img:"v2/07-06.webp",alt:"녹아내리는 지구"},
+{img:"v2/07-14.webp",alt:"온실가스 펭귄"},
+{img:"v2/07-12.webp",alt:"전기 절약 번개"},
+{img:"v2/07-05.webp",alt:"안 쓸 땐 뽑자"},
+{img:"v2/07-01.webp",alt:"대중교통"},
+{img:"v2/07-18.webp",alt:"수질오염과 물고기"},
+{img:"v2/07-15.webp",alt:"나무 모양 글자, 탄소"},
+{img:"v2/07-07.webp",alt:"먹을 만큼만, 식판"},
+{img:"v2/07-19.webp",alt:"실천 분리수거 캔"},
+{img:"v2/07-08.webp",alt:"뜨거워지는 지구와 온실가스"},
+{img:"v2/07-04.webp",alt:"쓰레기와 담배 연기를 내뿜는 자동차"},
+{img:"v2/07-13.webp",alt:"음식물 쓰레기 이제 그만"},
+{img:"v2/07-03.webp",alt:"야구공과 방망이 모양 글자"},
+{img:"v2/07-10.webp",alt:"남기지 않은 음식 포크"},
+{img:"v2/07-11.webp",alt:"물 낭비"},
+{img:"v2/07-02.webp",alt:"야구공 모양 글자와 방망이"}]},
+{s:'진로와직업',g:'1학년',t:'나만의 진로책 만들기',cut:10,note:'표지를 누르면 책장을 넘겨 볼 수 있습니다.',media:[
+{head:"1-1"},
+{book:"b5",cover:"books/c5.webp",t:"나만의 진로책",n:"1104 김영미"},
+{book:"b12",cover:"books/c12.webp",t:"나의 진로책",n:"1109 조민하"},
+{book:"b2",cover:"books/c2.webp",t:"나의 진로 잡지",n:"1110 최아림"},
+{book:"b13",cover:"books/c13.webp",t:"다솔이의 대한 것!",n:"1111 홍다솔"},
+{book:"b26",cover:"books/c26.webp",t:"김가빈",n:"1113 김가빈"},
+{book:"b29",cover:"books/c29.webp",t:"돈 많은 유명 물리학자",n:"1115 김호연"},
+{book:"b33",cover:"books/c33.webp",t:"환이의 진로책",n:"1116 김환"},
+{book:"b11",cover:"books/c11.webp",t:"나만의 진로책",n:"1119 양서준"},
+{book:"b3",cover:"books/c3.webp",t:"나의 꿈",n:"1121 유지후"},
+{book:"b6",cover:"books/c6.webp",t:"나만의 진로책",n:"1123 이상헌"},
+{head:"1-2"},
+{book:"b27",cover:"books/c27.webp",t:"유주에게서 살아남기",n:"1201 강유주"},
+{book:"b14",cover:"books/c14.webp",t:"김예주",n:"1202 김예주"},
+{book:"b10",cover:"books/c10.webp",t:"하랑이의 대한 정보",n:"1203 김하랑"},
+{book:"b4",cover:"books/c4.webp",t:"It’s me!",n:"1204 부서아"},
+{book:"b9",cover:"books/c9.webp",t:"혜주의 모든 것",n:"1206 우혜주"},
+{book:"b24",cover:"books/c24.webp",t:"이봄에 대하여",n:"1207 이봄"},
+{book:"b23",cover:"books/c23.webp",t:"2026 이재이 백과사전",n:"1208 이재이"},
+{book:"b8",cover:"books/c8.webp",t:"EVERYTHING",n:"1209 하지민"},
+{book:"b20",cover:"books/c20.webp",t:"한비의 진로잡지",n:"1210 김한비"},
+{book:"b32",cover:"books/c32.webp",t:"함지우 진로잡지",n:"1212 함지우"},
+{head:"1-3"},
+{book:"b7",cover:"books/c7.webp",t:"고새록의 모든 것",n:"1301 고새록"},
+{book:"b15",cover:"books/c15.webp",t:"모여봐요 준영이의 숲",n:"1302 김준영"},
+{book:"b28",cover:"books/c28.webp",t:"윤영이 헌터",n:"1303 노윤영"},
+{book:"b31",cover:"books/c31.webp",t:"언젠간 슬기로울 은유의 생활",n:"1306 오은유"},
+{book:"b17",cover:"books/c17.webp",t:"수빈이의 진로잡지",n:"1307 이수빈"},
+{book:"b22",cover:"books/c22.webp",t:"연두의 꿈",n:"1309 이연두"},
+{book:"b25",cover:"books/c25.webp",t:"수린이의 모든 것들",n:"1310 임수린"},
+{book:"b18",cover:"books/c18.webp",t:"김주원의 진로노트",n:"1318 김주원"},
+{book:"b30",cover:"books/c30.webp",t:"아인이의 진로 보고서",n:"1324 유아인"},
+{book:"b21",cover:"books/c21.webp",t:"Who? 이건민",n:"1326 이건민"},
+{book:"b19",cover:"books/c19.webp",t:"진우의 진로잡지",n:"1327 이진우"},
+{head:"그 외"},
+{book:"b1",cover:"books/c1.webp",t:"퇴근에 대한, 퇴근을 위한.",n:""},
+{book:"b16",cover:"books/c16.webp",t:"나의 진로에 대한 것",n:""}]},
+{s:'과학',g:'',t:'3D펜으로 나만의 작품 만들기',cut:6,media:[
+{video:"v4/09.mp4",pv:"v16/d.mp4",poster:"v4/09.jpg",n:"3D펜 작품 모음"},
+{img:"v4/09-1.webp",alt:"헬리콥터와 안경, 농구공 열쇠고리"},
+{img:"v4/09-2.webp",alt:"생강 쿠키와 공룡, 선물 상자"},
+{img:"v4/09-3.webp",alt:"파란 안경과 빨간 자동차"},
+{img:"v4/09-4.webp",alt:"바람개비와 초록 공룡"},
+{img:"v4/09-5.webp",alt:"오리와 우쿨렐레, 트리"}]},
+{s:'과학',g:'3학년',note:'전도테이프로 회로를 이어 불이 켜지는 카드입니다.',t:'전도테이프 카드 만들기',media:[{card:[5,3,2],r:0,lit:[[76.9,49.7,"r",0.8]],n:"3210 한이은",alt:"눈사람과 크리스마스트리",id:4},
+{card:[3,1,2],r:1,lit:[[48.9,14.5,"g"]],n:"3213 고준혁",alt:"마법 지팡이 대결",id:8},
+{card:[2,0,2],r:1,lit:[[41.7,20.6,"r",1.56]],n:"3220 박현오",alt:"광선검을 든 캐릭터",id:19},
+{card:[5,2,2],r:0,lit:[[84.2,50.1,"y",1]],n:"3209 채모아",alt:"달에서 별을 낚는 사람",id:22},
+{card:[1,0,2],r:1,lit:[[47.7,15.8,"y",0.51]],n:"3211 한지아",alt:"크리스마스트리와 선물",id:21},
+{card:[0,3,2],r:1,lit:[[48.3,12.5,"w"]],n:"3206 윤지예",alt:"초롱아귀 세 마리",id:6},
+{card:[2,2,2],r:1,lit:[[50.6,15.2,"y"]],n:"3307 빈유림",alt:"전구가 떠오른 사람",id:13},
+{card:[2,3,2],r:1,lit:[[48.7,17.5,"r",1.56]],n:"3309 임현진",alt:"풍선",id:10},
+{card:[0,1,2],r:1,lit:[[48.1,20.6,"r",0.33]],n:"3202 고다혜",alt:"굴뚝 위의 루돌프와 산타",id:7},
+{card:[6,0,1],r:0,lit:[[17.7,51.1,"r",1.25]],n:"고유진",alt:"빨간 코 루돌프",id:2},
+{card:[0,2,2],r:1,lit:[[47.7,22.3,"o"]],n:"3203 고유나",alt:"만화 캐릭터",id:12},
+{card:[3,2,2],r:1,lit:[[47.4,18.7,"w",0.64]],n:"3216 김유빈",alt:"전땡니",id:18},
+{card:[2,1,2],r:1,lit:[[49.6,14.8,"o"]],n:"3-2 백수호",alt:"초록 카드의 촛불",id:16},
+{card:[1,1,2],r:1,lit:[[48,21.4,"y",0.8]],n:"3215 김승준",alt:"귤과 촛불",id:17},
+{card:[3,0,2],r:1,lit:[[22.8,68,"y",0.14]],n:"강예서",alt:"줄무늬 양초",id:9},
+{card:[5,1,2],r:0,lit:[[81.2,46,"b",0.51],[22.7,39.6,"w",0.06]],n:"3207 이송희",alt:"눈사람 두 개",id:23},
+{card:[1,2,2],r:1,lit:[[45.5,22.7,"g",0.64]],n:"3218 김채울",alt:"풍선 유령과 아이들",id:20},
+{card:[5,0,2],r:0,lit:[[24.1,49.8,"y",1]],n:"3101 고경민",alt:"손바닥 위의 별빛을 바라보는 사람",id:5},
+{card:[3,3,2],r:1,lit:[[50.3,15.2,"g"]],n:"",alt:"요술봉을 든 두 사람",id:3},
+{card:[1,3,2],r:1,lit:[[49.4,22.4,"r",0.64]],n:"3219 문강우",alt:"눈에 불이 들어오는 해골 캐릭터",id:14},
+{card:[4,0,1],r:1,lit:[[50.6,24.1,"r",0.64]],n:"",alt:"횡단보도와 신호등",id:11},
+{card:[4,1,1],r:1,lit:[[49.3,8.2,"g",1.56]],n:"",alt:"신호등",id:15},
+{card:[0,0,2],r:1,lit:[[45.4,10.8,"g"]],n:"3120 이유준",alt:"초롱아귀",id:1}]},
+{s:'미술',g:'',t:'나를 사물로 표현하기',cut:2,media:[
+{img:"v2/11-07.webp",alt:"나무"},
+{img:"v2/11-12.webp",alt:"거북이"},
+{img:"v2/11-01.webp",alt:"헤드폰"},
+{img:"v2/11-19.webp",alt:"나무늘보"},
+{img:"v2/11-06.webp",alt:"초콜릿"},
+{img:"v2/11-02.webp",alt:"금붕어"},
+{img:"v2/11-16.webp",alt:"스탠드 조명"},
+{img:"v2/11-09.webp",alt:"소화기"},
+{img:"v2/11-03.webp",alt:"복숭아"},
+{img:"v2/11-18.webp",alt:"코코아"},
+{img:"v2/11-04.webp",alt:"범고래"},
+{img:"v2/11-05.webp",alt:"아이스크림"},
+{img:"v2/11-10.webp",alt:"우산"},
+{img:"v2/11-20.webp",alt:"핫팩"},
+{img:"v2/11-14.webp",alt:"향수"},
+{img:"v2/11-17.webp",alt:"보조배터리"},
+{img:"v2/11-08.webp",alt:"개미"},
+{img:"v2/11-15.webp",alt:"태양"},
+{img:"v2/11-11.webp",alt:"콜라"},
+{img:"v2/11-13.webp",alt:"딱풀"},
+{img:"v2/11-21.webp",alt:"바다거북"},
+{img:"v2/11-22.webp",alt:"곰"},
+{img:"v2/11-23.webp",alt:"황새치"},
+{img:"v2/11-24.webp",alt:"가방"},
+{img:"v2/11-25.webp",alt:"레고 사람"}]},
+{s:'미술',g:'1학년 · 연필 소묘',t:'과자 봉지 반쪽 정밀묘사',cut:3,media:[
+{img:"v5/12-14.webp",n:"1104 김영미",alt:"민초 바나나킥 봉지 정밀묘사"},
+{img:"v5/12-07.webp",n:"1110 최아림",alt:"치토스 봉지 정밀묘사"},
+{img:"v5/12-08.webp",n:"1111 홍다솔",alt:"도리토스 봉지 정밀묘사"},
+{img:"v5/12-09.webp",n:"1118 송현우",alt:"고래밥 봉지 정밀묘사"},
+{img:"v5/12-11.webp",n:"1119 양서준",alt:"양파링 봉지 정밀묘사"},
+{img:"v5/12-03.webp",n:"1122 유하준",alt:"타코볼 봉지 정밀묘사"},
+{img:"v5/12-01.webp",n:"1202 김예주",alt:"꼬깔콘 봉지 정밀묘사"},
+{img:"v5/12-06.webp",n:"1203 김하랑",alt:"왕짱구 봉지 정밀묘사"},
+{img:"v5/12-02.webp",n:"1210 한비",alt:"양파링 봉지 정밀묘사"},
+{img:"v5/12-12.webp",n:"1211 한지율",alt:"감자칩 봉지 정밀묘사"},
+{img:"v5/12-13.webp",n:"1306 오은유",alt:"치토스 봉지 정밀묘사"},
+{img:"v5/12-05.webp",n:"1307 이수빈",alt:"감자칩 봉지 정밀묘사"},
+{img:"v5/12-10.webp",n:"1308 이시연",alt:"오감자 봉지 정밀묘사"},
+{img:"v5/12-04.webp",n:"1315 고수민",alt:"타코볼 봉지 정밀묘사"}]},
+{s:'미술',g:'공동 작품',t:'내 얼굴 그리GO! 간식 먹GO!',cut:7,media:[
+{img:"v5/13-01.webp",alt:"학생들이 그린 얼굴 그림판 1"},
+{img:"v5/13-02.webp",alt:"학생들이 그린 얼굴 그림판 2"},
+{img:"v9/13-03.webp",alt:"학생들이 그린 얼굴 그림판 3"}]},
+{s:'미술',g:'설치 작품 · 영상',t:'빛을 담은 스핀아트 모빌',cut:8,media:[
+{video:"v7/14-1.mp4",pv:"v16/s1.mp4",poster:"v7/14-1.jpg",n:"스핀아트 모빌 1"},
+{video:"v7/14-2.mp4",pv:"v16/s2.mp4",poster:"v7/14-2.jpg",n:"스핀아트 모빌 2"},
+{img:"v6/14-p1.webp",alt:"천장에 매달린 스핀아트 모빌"},
+{img:"v6/14-p2.webp",alt:"가까이에서 본 스핀아트 모빌"}]},
+{s:'도덕',g:'1학년',t:'생명존중 포스터',cut:3,media:[
+{img:"v8/15-01.webp",n:"1104 김영미",alt:"인권신문: 유럽인권재판소와 우크라이나"},
+{img:"v8/15-02.webp",n:"1201 강유주",alt:"인권신문: 이주노동자 인권"},
+{img:"v8/15-03.webp",n:"1202 김예주",alt:"인권신문: 초콜릿과 아동 노동"},
+{img:"v8/15-04.webp",n:"1208 이재이",alt:"인권신문: 손흥민과 인종차별"},
+{img:"v8/15-05.webp",n:"1209 하지민",alt:"인권신문: 인종차별"},
+{img:"v8/15-10.webp",n:"1301 고새록",alt:"인권신문: 노동자의 임금"},
+{img:"v8/15-06.webp",n:"1302 김준영",alt:"인권신문: 학생 인권"},
+{img:"v8/15-11.webp",n:"1303 노윤영",alt:"인권신문: 휠체어 이용 차별"},
+{img:"v8/15-07.webp",n:"1312 채율",alt:"인권신문: 장애인 출입 제한"},
+{img:"v8/15-08.webp",n:"1316 권호",alt:"인권신문: 매미신문, 표현의 자유"},
+{img:"v8/15-09.webp",n:"1324 유아인",alt:"인권신문: 홀로코스트"}]}];
+const $=i=>document.getElementById(i);
+const rooms=[['music','음악'],['pe','체육'],['art','미술'],['soc','사회'],['eth','도덕'],['job','진로와직업'],['sci','과학']].map(([k,s])=>({k,s}));
+const kind={0:'lp',1:'wide',2:'tall',3:'info',4:'bubble',5:'sheet',6:'bubble cut',7:'shelf',8:'lab',9:'mosaic',10:'bubble cut',11:'sheet',12:'face',13:'mobile',14:'sheet three'},shorts=['','','','환경 인포그래픽','맨홀뚜껑','책거리','타이포그래픽','','3D펜','전도테이프 카드','나를 사물로','과자 봉지','내 얼굴 그리GO!','스핀아트 모빌','생명존중 포스터'];
+$('rooms').innerHTML=rooms.map(r=>`<button data-r="${r.k}" class="${r.k}"><img src="v12/${r.k}.webp" alt=""><b>${r.s}</b></button>`).join('');
+const tag=m=>{const a=(m.n||'').split(' ');return /^[\d-]+$/.test(a[0])?`<span>${a.shift()}</span>${a.join(' ')}`:a.join(' ')};
+/* 마지막 줄에도 나무판이 끝까지 이어지게 빈칸을 채운다 */
+const fill=n=>'<i class="g3"></i>'.repeat((3-n%3)%3)+'<i class="g5"></i>'.repeat((5-n%5)%5);
+const led={y:'#ffd52e',r:'#ff3b2e',g:'#4be35a',b:'#3f8dff',o:'#ff9a2b',w:'#fff3cf'};
+const lit=m=>{const [s,k,n]=m.card;return `<span class="lit${m.r?' w':''}" role="img" aria-label="${m.alt}" style="--t:${(1.3+Math.random()*.8).toFixed(2)}s;--w:${(-Math.random()*2).toFixed(2)}s;background-image:url(v15/${s}.webp);background-size:200% ${n}00%;background-position:${k%2*100}% ${(k>>1)*100}%"><i></i>${m.lit.map(([x,y,c,z=1])=>`<b style="left:${x}%;top:${y}%;width:${(m.r?20:27)*z}%;--g:${led[c]}"></b>`).join('')}</span>`};
+const show=(m,i,j)=>{const d=`data-w="${i}" data-m="${j}"`,alt=m.alt||m.t||m.n||'작품';
+ if(m.book)return `<div class="named"><button data-b="${m.book}" aria-label="${m.n} ${m.t} 책 펼치기"><img src="${m.cover}" alt="${m.t} 표지" loading="lazy"></button><p${m.n?'':' class="long"'}>${tag(m)||m.t}</p></div>`;
+ if(m.song)return `<button class="${m.best?'best':''}" ${d} aria-label="${m.best?'우수작 ':''}${m.n} ${m.t} ${m.video?'재생':'크게 보기'}"><div class="sl${m.video?' play':''}">${m.sp?`<i class="im" style="background-image:url(v13/n${m.sp[0]}.webp);background-size:300% ${m.sp[2]}00%;background-position:${m.sp[1]%3*50}% ${m.sp[2]>1?(m.sp[1]/3|0)/(m.sp[2]-1)*100:0}%"></i>`:`<img src="${m.poster}" alt="" loading="lazy">`}${m.best?'<img class="medal" src="v12/best.webp" alt="우수작">':''}</div><div class="t">${m.t}</div><p>${m.n.replace(/^\d+ /,'')}</p></button>`;
+ if(m.card)return `<div class="named" data-id="${m.id}"><button ${d} aria-label="${m.n} ${alt} 크게 보기">${lit(m)}</button>${m.n?`<p>${tag(m)}</p>`:''}</div>`;
+ const b=m.pv?`<button ${d} class="play pv" aria-label="${alt} 소리와 함께 재생"><video src="${m.pv}" poster="${m.poster}" muted loop playsinline preload="none"></video></button>`:`<button ${d} class="${m.video?'play':''}" aria-label="${alt} ${m.video?'재생':'크게 보기'}"><img src="${m.poster||m.img}" alt="${m.video?'':alt}" loading="lazy"></button>`;
+ /* 이름을 모르는 작품은 비워 두되 옆 작품과 줄은 맞춘다 */
+ return m.n||m.video||kind[i]!=='lab'&&works[i].media.some(x=>x.n)?`<div class="named${m.po?' po':''}">${b}<p>${tag(m)||'&nbsp;'}</p></div>`:b};
+/* 전시실 그리기: 주소 #미술과목/작품번호/반 */
+const draw=(r,wi,cl)=>{const mine=works.map((w,i)=>i).filter(i=>works[i].s===r.s),i=mine.includes(wi)?wi:mine[0],w=works[i],heads=w.media.filter(m=>m.head).map(m=>m.head);
+ let h=-1;const list=w.media.map((m,j)=>{if(m.head){h++;return ''}return heads.length&&h!==cl?'':show(m,i,j)}).join('');
+ const n=rooms[(rooms.indexOf(r)+1)%rooms.length],el=$('room');
+ el.className=`r-${r.k} w${i}`;
+ el.innerHTML=`<button class="back" data-r="">← 처음으로</button><img class="stage" src="v12/s_${r.k}.webp" alt="">
+<div class="head"><h2>${w.g&&!w.intro?'<span>':''}${w.t.replace('뮤직비디오 제작 프로젝트','<span>$&</span>').replace('AI 음악 창작 및','<span>$&</span>')}${w.g?`${w.intro?'':'</span>'} <small>${w.g}</small>`:''}</h2>${w.intro?`<div class="intro">${w.intro.map(x=>`<p>${x}</p>`).join('')}</div>`:''}${w.note?`<p class="note">${w.note}</p>`:''}</div>
+${mine.length>1?`<div class="tabs">${mine.map(x=>`<button data-go="${r.k}/${x}" aria-pressed="${x===i}">${shorts[x]||works[x].t}</button>`).join('')}</div>`:''}${heads.length?`<div class="tabs class">${heads.map((x,k)=>`<button data-go="${r.k}/${i}/${k}" aria-pressed="${k===cl}">${x}</button>`).join('')}</div>`:''}
+<main>${list?`<div class="pics ${kind[i]}">${list}${kind[i]==='shelf'?fill((list.match(/data-b=/g)||[]).length):''}</div>`:'<p class="soon">작품을 준비하고 있습니다.</p>'}</main>
+<div class="next"><button data-r="">처음으로</button><button data-r="${n.k}">${n.s} 보러 가기</button></div>`;pack();peek()};
+/* 물방울 배치: 가장 작은 것도 예전 크기, 나머지는 더 크게. 빈틈이 적은 자리를 위에서부터 찾는다 */
+/* 오려 낸 작품의 자리: [전체 높이, [왼쪽%, 위%, 너비%]…] 폰, 컴퓨터 순서 */
+const spots={"6":[[2324,[0.0,0.0,60.96],[56.5,4.48,43.13],[0.0,6.02,51.16],[42.37,14.72,46.89],[0.0,21.77,64.71],[65.54,24.53,34.39],[0.0,32.36,48.79],[20.9,43.12,58.15],[53.11,34.51,46.89],[18.64,49.66,61.85],[0.0,63.43,47.83],[45.2,67.81,54.4],[59.89,55.59,39.93],[0.0,73.15,58.67],[53.11,73.67,46.89],[45.76,82.27,52.52],[77.4,37.95,22.59],[0.0,86.06,64.71],[0.0,94.06,46.89]],[1204,[0.0,0.0,24.23],[41.33,0.0,16.87],[74.54,0.0,25.39],[56.09,9.3,20.33],[23.62,9.3,18.63],[5.17,14.62,17.93],[40.96,26.58,20.82],[22.88,30.23,18.63],[71.96,33.55,27.95],[12.92,42.52,17.95],[69.0,46.18,23.29],[41.7,53.82,18.63],[18.82,57.48,21.43],[57.2,62.46,19.38],[75.65,60.47,24.23],[39.11,66.45,19.01],[0.0,54.82,12.56],[35.79,83.06,20.5],[9.23,85.05,18.63]]],"10":[[3108,[0.0,0.0,60.96],[52.54,4.12,46.89],[9.04,5.92,52.52],[0.0,11.58,45.33],[35.03,16.6,64.71],[53.11,11.26,46.89],[60.45,25.35,39.31],[0.56,25.42,58.15],[53.11,33.33,46.89],[16.38,34.3,65.65],[0.0,43.24,47.83],[68.93,41.7,30.67],[23.16,45.43,46.89],[35.03,49.94,60.96],[0.0,55.02,42.23],[47.46,55.02,52.52],[27.68,62.48,46.89],[33.9,64.8,64.71],[0.0,70.46,46.89],[47.46,70.98,47.04],[0.0,77.8,58.15],[53.11,79.09,46.89],[0.0,83.53,65.65],[67.8,86.36,31.96],[20.34,91.38,50.32]],[1604,[0.0,0.0,24.23],[40.22,0.0,19.01],[72.69,0.0,27.02],[25.46,3.74,19.12],[56.09,6.98,18.63],[0.0,18.45,25.34],[71.22,18.7,16.78],[40.59,18.2,18.63],[14.02,31.67,27.95],[53.87,30.67,19.75],[76.38,39.15,23.29],[89.67,19.45,10.14],[0.0,42.89,26.09],[34.32,43.39,20.87],[78.6,46.88,21.05],[58.3,47.13,19.01],[15.87,54.11,27.02],[41.33,57.61,20.5],[62.73,61.85,18.63],[1.11,61.35,23.14],[23.62,66.83,21.99],[43.91,69.83,18.63],[15.87,75.81,27.95],[82.29,68.83,12.73],[57.56,78.8,20.79]]]};
+/* 카드 배치: 배열은 가로로 나란히, {v:[…]}는 위아래로 쌓기. 숫자는 카드 번호(id) */
+const walls=[[[4,{v:[8,19]}],21,[{v:[6,13]},22],7,[2,{v:[10,18]}],[12,16],[{v:[17,9]},23],20,[5,{v:[3,14]}],[11,15],1],
+ [[4,{v:[8,19]},22],[21,{v:[6,13]}],[{v:[10,7]},2,{v:[12,18,16]}],[{v:[17,9]},23,20],[5,{v:[11,15,1]},{v:[3,14]}]]];
+const wall=e=>{const W=e.clientWidth,big=W>=700,g=big?16:10,el={},cap={};[...e.children].forEach(d=>{el[d.dataset.id]=d;cap[d.dataset.id]=d.querySelector('p')?34:0});
+ /* 모든 조각의 높이는 a×너비+b 꼴이라 너비를 정확히 풀 수 있다 */
+ const m=n=>{if(typeof n==='number')return {n,a:el[n].querySelector('.w')?1000/1414:1.414,b:cap[n]};const v=!!n.v,c=(n.v||n).map(m),G=g*(c.length-1);
+  if(v)return {c,v,a:c.reduce((s,x)=>s+x.a,0),b:c.reduce((s,x)=>s+x.b,0)+G};const a=1/c.reduce((s,x)=>s+1/x.a,0);return {c,a,b:a*(c.reduce((s,x)=>s+x.b/x.a,0)-G)}};
+ const put=(n,x,y,w)=>{const h=n.a*w+n.b;if(n.n){el[n.n].style.cssText=`left:${x}px;top:${y}px;width:${w}px`;return h}n.c.forEach(k=>{if(n.v)y+=put(k,x,y,w)+g;else{const q=(h-k.b)/k.a;put(k,x,y,q);x+=q+g}});return h};
+ let y=0;walls[+big].forEach(r=>{y+=put(m(r),0,y,W)+g});e.style.height=y-g+'px';
+ const B=[...e.children];bubble(B,B.map(d=>({x:d.offsetLeft+d.offsetWidth/2,y:d.offsetTop+d.offsetHeight/2,r:Math.min(d.offsetWidth,d.offsetHeight)/2})),7)};
+const pack=()=>{const M=$('room').querySelector('.mosaic');if(M)return wall(M);const e=$('room').querySelector('.bubble');if(!e)return;const cut=spots[$('room').className.match(/ w(\d+)/)[1]];
+ if(cut){const big=e.clientWidth>=700,[h,...S]=cut[+big],B=[...e.children];e.style.height=h*e.clientWidth/(big?1084:354)+'px';B.forEach((b,i)=>{const s=S[i];if(s)b.style.cssText=`left:${s[0]}%;top:${s[1]}%;width:${s[2]}%`});
+  return bubble(B,B.map(b=>({x:b.offsetLeft+b.offsetWidth/2,y:b.offsetTop+b.offsetWidth*(+b.querySelector('img').naturalHeight/b.querySelector('img').naturalWidth||1)/2,r:b.offsetWidth/2})))}
+ const W=e.clientWidth,s=W<700?(W-18)/2:202,g=W<700?8:12,B=[...e.children],K=W<700?[1.34,1,1.02,1.2,1,1.4,1,1,1.26,1,1.08,1.34,1]:[1.5,1.02,1.28,1,1.62,1.1,1,1.38,1.05,1.5,1,1.22,1.1],P=[];
+ B.forEach((b,i)=>{const r=Math.min(s*K[i%K.length],W)/2,C=[[r,r],[W-r,r]];
+  P.forEach((p,j)=>{const R=p.r+r+g;for(const x of[r,W-r]){const h=R*R-(x-p.x)**2;if(h>=0)C.push([x,p.y+Math.sqrt(h)],[x,p.y-Math.sqrt(h)])}C.push([p.x+R,r],[p.x,p.y+R]);{const h=R*R-(r-p.y)**2;if(h>=0)C.push([p.x+Math.sqrt(h),r])}
+   for(let k=0;k<j;k++){const q=P[k],Q=q.r+r+g,dx=q.x-p.x,dy=q.y-p.y,D=Math.hypot(dx,dy);if(D>R+Q||!D)continue;const a=(R*R-Q*Q+D*D)/(2*D),h=Math.sqrt(Math.max(0,R*R-a*a)),mx=p.x+a*dx/D,my=p.y+a*dy/D;C.push([mx+h*dy/D,my-h*dx/D],[mx-h*dy/D,my+h*dx/D])}});
+  const ok=C.filter(([x,y])=>x>=r-.5&&x<=W-r+.5&&y>=r-.5&&P.every(p=>Math.hypot(p.x-x,p.y-y)>=p.r+r+g-.5)).sort((a,c)=>a[1]+r-c[1]-r||a[0]-c[0])[0];
+  P.push({x:ok[0],y:ok[1],r});b.style.cssText=`left:${ok[0]-r}px;top:${ok[1]-r}px;width:${2*r}px`});
+ e.style.height=Math.max(...P.map(p=>p.y+p.r))+'px';
+ bubble(B,P)};
+/* 손을 대면 뽀옹 하고 커지고 이웃은 살짝 비켜난다 */
+const bubble=(B,P,far=26)=>{const hit=t=>B.forEach((b,i)=>{b.classList.toggle('on',i===t);let x=0,y=0;if(t>=0&&i!==t){const p=P[t],q=P[i],D=Math.hypot(q.x-p.x,q.y-p.y),f=far*Math.max(0,1-(D-p.r-q.r)/220);x=(q.x-p.x)/D*f;y=(q.y-p.y)/D*f}b.style.setProperty('--x',x+'px');b.style.setProperty('--y',y+'px')});
+ B.forEach((b,i)=>{b.onpointerenter=v=>v.pointerType==='mouse'&&hit(i);b.onpointerleave=()=>hit(-1);b.onpointerdown=v=>v.pointerType!=='mouse'&&hit(i);b.onpointercancel=()=>hit(-1);b.onfocus=()=>b.matches(':focus-visible')&&hit(i);b.onblur=()=>hit(-1)})};
+let pw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==pw){pw=innerWidth;pack()}});
+/* 화면에 보이는 미리보기만 소리 없이 재생 */
+const eye=new IntersectionObserver(E=>E.forEach(({target:v,isIntersecting:on})=>{v.muted=true;on&&!matchMedia('(prefers-reduced-motion:reduce)').matches?v.play().catch(()=>{}):v.pause()}),{threshold:.25});
+const peek=()=>{eye.disconnect();$('room').querySelectorAll('.pv video').forEach(v=>{v.muted=true;eye.observe(v)})};
+let was='';
+const route=()=>{let [k,w,c]=location.hash.slice(1).split('/');const old=/^work-(\d+)$/.exec(k);
+ if(old){w=old[1]-1;k=rooms.find(r=>r.s===works[w]?.s)?.k}
+ const r=rooms.find(x=>x.k===k),el=$('room');$('home').hidden=!!r;el.hidden=!r;
+ if(!r){el.innerHTML='';if(was)$('home').classList.add('go');was='';scrollTo(0,0);return}history.scrollRestoration='manual';
+ const stay=was===r.k,y=stay?el.querySelector('.head').offsetTop-40:0;draw(r,w===undefined?-1:+w,+c||0);
+ if(!stay){el.classList.add('go');scrollTo(0,0)}else scrollTo(0,Math.min(scrollY,y));was=r.k};
+document.body.addEventListener('click',e=>{const b=e.target.closest('[data-r],[data-go]');if(b)location.hash=b.dataset.go??b.dataset.r});
+$('room').addEventListener('animationend',e=>e.target.classList.remove('go'));$('home').addEventListener('animationend',e=>e.target.classList.remove('go'));
+addEventListener('hashchange',route);
+/* 크게 보기 */
+let set=[],at=0;
+const view=()=>{const m=set[at],v=$('mov');v.pause();$('pan').querySelector('.lit')?.remove();$('big').hidden=!!m.card;if(m.card){$('pan').insertAdjacentHTML('beforeend',lit(m));$('pan').querySelector('.lit').onclick=e=>e.currentTarget.classList.toggle('in')}$('pan').hidden=!!m.video;v.hidden=!m.video;$('pan').classList.remove('in');
+ if(m.video){v.poster=m.poster||'';v.innerHTML=(m.hevc?`<source src="${m.hevc}" type='video/mp4; codecs="hvc1.1.6.L120.B0, mp4a.40.2"'>`:'')+`<source src="${m.video}" type="video/mp4">`;v.load();v.play().catch(()=>{})}else if(!m.card)$('big').src=m.img;$('big').alt=m.alt||'';$('who').textContent=(m.n||'')+(m.song?' · '+m.t:'')};
+const go=d=>{at=(at+d+set.length)%set.length;view()};
+$('room').addEventListener('click',e=>{const b=e.target.closest('button[data-m]');if(!b)return;const M=works[b.dataset.w].media,m=M[b.dataset.m],k=m.video?'video':m.card?'card':'img';set=M.filter(x=>x[k]);at=set.indexOf(m);view();$('box').showModal()});
+$('room').addEventListener('click',e=>{const b=e.target.closest('button[data-b]');if(!b)return;const f=document.createElement('iframe');f.src='books/index.html#'+b.dataset.b;f.title='진로책 넘겨 보기';$('read').replaceChildren(f);$('read').showModal();f.onload=()=>f.focus()});
+$('read').addEventListener('close',()=>$('read').replaceChildren());
+addEventListener('message',e=>{if(e.data==='book:close'&&$('read').open)$('read').close()});
+$('prev').onclick=()=>go(-1);$('next').onclick=()=>go(1);$('shut').onclick=()=>$('box').close();
+$('box').onkeydown=e=>{if(e.key==='ArrowLeft')go(-1);if(e.key==='ArrowRight')go(1)};
+$('box').addEventListener('close',()=>$('mov').pause());
+$('big').onclick=e=>{const p=$('pan'),q=$('big').getBoundingClientRect(),x=(e.clientX-q.left)/q.width,y=(e.clientY-q.top)/q.height;if(p.classList.toggle('in')){p.scrollLeft=x*p.scrollWidth-p.clientWidth/2;p.scrollTop=y*p.scrollHeight-p.clientHeight/2}};
+/* 배경음악: 첫 터치에 시작하고, 소리 나는 영상이 나오면 멈췄다가 닫으면 이어진다 */
+{const a=$('ba'),V=.45;let off=false,held=false;a.volume=V;
+ const ui=()=>{const on=!a.paused;$('bi').setAttribute('d',on?'M6 4h4v16H6zM14 4h4v16h-4z':'M7 4v16l13-8z');$('bp').setAttribute('aria-label',on?'배경음악 멈춤':'배경음악 재생')};
+ const start=()=>{if(!off&&!held&&a.paused)a.play().catch(()=>{})};
+ $('bp').onclick=()=>{if(a.paused){off=false;held=false;a.play().catch(()=>{})}else{off=true;a.pause()}};
+ a.onplay=a.onpause=ui;a.ontimeupdate=()=>{const r=a.currentTime/a.duration||0;$('bs').value=r*1000;$('bs').style.setProperty('--p',r*100+'%')};
+ $('bs').oninput=e=>{if(a.duration)a.currentTime=e.target.value/1000*a.duration};
+ $('mov').addEventListener('play',()=>{if(!a.paused)a.pause();held=true});
+ $('mov').addEventListener('volumechange',()=>{});
+ $('box').addEventListener('close',()=>{if(held){held=false;start()}});
+ addEventListener('click',e=>{if(!e.target.closest('#bgm'))setTimeout(()=>{if(!$('box').open||$('mov').hidden)start()},0)});start();
+ document.addEventListener('visibilitychange',()=>{if(document.hidden&&!a.paused){a.pause();held=true}else if(!document.hidden&&held&&!$('box').open){held=false;start()}})}
+route();
+}</script>
+</body></html>
