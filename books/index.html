@@ -160,7 +160,7 @@ function rest(){
 let ac=null,buf=null,mute=false,sn=0;
 const wake=()=>{if(!ac){const C=window.AudioContext||window.webkitAudioContext;if(!C)return;ac=new C();fetch('p/flip3.mp3').then(r=>r.arrayBuffer()).then(b=>ac.decodeAudioData(b)).then(b=>buf=b).catch(()=>{})}if(ac.state!='running')ac.resume().catch(()=>{})};
 for(const e of['pointerdown','pointerup','click','keydown'])addEventListener(e,wake,true);
-const swish=()=>{if(mute||!ac||!buf)return;const s=ac.createBufferSource(),g=ac.createGain();s.buffer=buf;s.playbackRate.value=.94+Math.random()*.12;g.gain.value=.9;s.connect(g).connect(ac.destination);s.start(0,(sn++%3)*.8,.76)};
+const swish=()=>{if(mute||!ac||!buf)return;const s=ac.createBufferSource(),g=ac.createGain();s.buffer=buf;s.playbackRate.value=.94+Math.random()*.12;g.gain.value=.45;s.connect(g).connect(ac.destination);s.start(0,(sn++%3)*.8,.76)};
 $('snd').onclick=()=>{mute=!mute;$('snd').textContent=mute?'소리 켜기':'소리 끄기'};
 function begin(from,to){pop(false);swish();
   const lo=Math.min(from,to),hi=Math.max(from,to);

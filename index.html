@@ -457,7 +457,7 @@ const view=()=>{const m=set[at],v=$('mov');v.pause();$('pan').querySelector('.li
  if(m.video){v.poster=m.poster||'';v.innerHTML=(m.hevc?`<source src="${m.hevc}" type='video/mp4; codecs="hvc1.1.6.L120.B0, mp4a.40.2"'>`:'')+`<source src="${m.video}" type="video/mp4">`;v.load();v.play().catch(()=>{})}else if(!m.card)$('big').src=m.img;$('big').alt=m.alt||'';$('who').textContent=(m.n||'')+(m.song?' · '+m.t:'')};
 const go=d=>{at=(at+d+set.length)%set.length;view()};
 $('room').addEventListener('click',e=>{const b=e.target.closest('button[data-m]');if(!b)return;const M=works[b.dataset.w].media,m=M[b.dataset.m],k=m.video?'video':m.card?'card':'img';set=M.filter(x=>x[k]);at=set.indexOf(m);view();$('box').showModal()});
-$('room').addEventListener('click',e=>{const b=e.target.closest('button[data-b]');if(!b)return;const f=document.createElement('iframe');f.src='books/index.html#'+b.dataset.b;f.title='진로책 넘겨 보기';$('read').replaceChildren(f);$('read').showModal();f.onload=()=>f.focus()});
+$('room').addEventListener('click',e=>{const b=e.target.closest('button[data-b]');if(!b)return;const f=document.createElement('iframe');f.src='books/index.html?2#'+b.dataset.b;f.title='진로책 넘겨 보기';$('read').replaceChildren(f);$('read').showModal();f.onload=()=>f.focus()});
 $('read').addEventListener('close',()=>$('read').replaceChildren());
 addEventListener('message',e=>{if(e.data==='book:close'&&$('read').open)$('read').close()});
 $('prev').onclick=()=>go(-1);$('next').onclick=()=>go(1);$('shut').onclick=()=>$('box').close();
