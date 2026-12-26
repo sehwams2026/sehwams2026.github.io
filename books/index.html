@@ -10,7 +10,7 @@
 body{margin:0;background:var(--bg);color:#fff;font:16px/1.5 'Noto Sans KR','Apple SD Gothic Neo',sans-serif;overflow-x:clip}
 h1,h2{font:400 34px/1.1 'Do Hyeon','Noto Sans KR',sans-serif;margin:0}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
-button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}html:not(.kb) :focus-visible{outline:0}
 [hidden]{display:none!important}
 /* 책 속의 책: 윤영이 노트북 */
 #pop{position:absolute;left:26%;top:46.5%;width:67%;height:41.5%;padding:0;border:3px dashed #e0452f;border-radius:16% / 20%;background:#ff5a3c14;animation:blink 1.6s ease-in-out infinite;z-index:3}
@@ -68,7 +68,7 @@ nav{display:grid;gap:8px;justify-items:center}
 @media(max-width:899px){.big nav{position:sticky;bottom:0;background:var(--bg);padding:8px 0;z-index:5}.big #bricks,.big #label{display:none}}
 @media(min-width:900px){h1{font-size:48px}h2{font-size:28px}#shelf{padding-top:44px}#list button{grid-template-rows:260px auto}#app{padding:20px 40px}}
 @media(prefers-reduced-motion:reduce){#bricks i,#list .k{transition:none}}
-</style></head><body>
+</style><script>addEventListener('keydown',e=>{if(e.key==='Tab'||e.key.startsWith('Arrow'))document.documentElement.classList.add('kb')},true);addEventListener('pointerdown',()=>document.documentElement.classList.remove('kb'),true)</script></head><body>
 <div id="app">
 <header><button id="back">닫기</button><h2 id="title"></h2><button id="snd">소리 끄기</button></header>
 <main id="stage"><div id="book" aria-hidden="true"><div class="pg" id="top"></div><div class="pg" id="bot"></div><div id="fold"></div><div id="leaf"></div></div></main>

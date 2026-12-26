@@ -11,7 +11,7 @@
 html,body{height:100%}
 body{margin:0;background:#fffefa;color:var(--ink);font:16px/1.6 "Noto Sans KR","Apple SD Gothic Neo",sans-serif;overflow-x:clip;word-break:keep-all;-webkit-tap-highlight-color:transparent}
 h1,h2,p{margin:0;font-weight:400}button{color:inherit;font:inherit;cursor:pointer;border:0;padding:0;background:none}
-:focus-visible{outline:3px dashed var(--key);outline-offset:4px}
+:focus-visible{outline:3px dashed var(--key);outline-offset:4px}html:not(.kb) :focus-visible{outline:0}
 img,video{display:block;width:100%}[hidden]{display:none!important}
 
 /* 첫 화면: 흰 도화지 한 장 */
@@ -112,7 +112,7 @@ dialog{border:0;padding:0;background:#2b2420;color:#fffefa;width:100vw;height:10
 #who{height:40px;line-height:40px;text-align:center;font-weight:500;overflow:hidden}
 #box>div:last-child{height:64px;display:flex;justify-content:space-between;align-items:center;padding:0 12px}#box>div:last-child button{min-height:48px;padding:0 18px;font:400 20px "Poor Story",sans-serif}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style></head><body>
+</style><script>addEventListener('keydown',e=>{if(e.key==='Tab'||e.key.startsWith('Arrow'))document.documentElement.classList.add('kb')},true);addEventListener('pointerdown',()=>document.documentElement.classList.remove('kb'),true)</script></head><body>
 
 <div id="home">
 <h1><img class="t0" src="v12/t0.webp" alt="2026학년도 세화중학교" width="820" height="110"><img src="v12/t1.webp" alt="교육활동" width="620" height="200"><img src="v12/t2.webp" alt="전시회" width="470" height="200"></h1>
