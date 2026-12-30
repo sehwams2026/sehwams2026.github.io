@@ -97,6 +97,7 @@ main{flex:1;width:100%;max-width:1120px;margin:auto;padding:26px 18px 40px}
 @media(prefers-reduced-motion:reduce){.lit b{opacity:1}.lit i{opacity:.1}}
 .soon{text-align:center;color:#6d5f54}
 
+.lids{display:flex;flex-wrap:wrap;justify-content:center;gap:20px 14px;max-width:1120px;margin:0 auto}.lids .named{width:calc(50% - 7px)}.lids img{width:100%;height:auto;aspect-ratio:1;max-height:none;border-radius:50%;box-shadow:none;filter:drop-shadow(0 4px 7px #40342c40);transition:transform .5s cubic-bezier(.3,1.9,.45,1)}.lids button:hover img{transform:scale(1.05)}@media(min-width:700px){.lids{gap:26px 24px}.lids .named{width:calc(25% - 18px)}}
 /* 크게 보기 */
 dialog{border:0;padding:0;background:#2b2420;color:#fffefa;width:100vw;height:100%;max-width:none;max-height:none}
 #read{background:#5a5da8;overflow:hidden}#read iframe{display:block;border:0;width:100%;height:100%}
@@ -200,7 +201,79 @@ const works=[
 {img:"v4/04-2.webp",n:"3103 권보은",alt:"바다의 목소리를 들어줘!",po:1},
 {img:"v4/04-4.webp",n:"3204 김민채",alt:"바다를 위협하는 오염물질",po:1}]},
 {s:'미술',g:'3학년',t:'맨홀뚜껑 디자인',cut:1,media:[
-{img:"v2/05-01r.webp",alt:"영국 우표 모음 맨홀뚜껑"},{img:"v2/05-02r.webp",alt:"그리스 바다와 배 맨홀뚜껑"},{img:"v2/05-03r.webp",alt:"일본 라멘과 도리이 맨홀뚜껑"},{img:"v2/05-04r.webp",alt:"러시아 곰과 아코디언 맨홀뚜껑"},{img:"v2/05-05r.webp",alt:"호주 오페라하우스 맨홀뚜껑"},{img:"v2/05-06r.webp",alt:"새와 꽃과 탑 맨홀뚜껑"},{img:"v2/05-07r.webp",alt:"그리스 산토리니 마을 맨홀뚜껑"},{img:"v2/05-08r.webp",alt:"프랑스 루브르와 개선문 맨홀뚜껑"},{img:"v2/05-09r.webp",alt:"이탈리아 피사의 사탑과 피자 맨홀뚜껑"},{img:"v2/05-10r.webp",alt:"스페인 사그라다 파밀리아 맨홀뚜껑"},{img:"v2/05-11r.webp",alt:"영국 타워브리지와 인물 맨홀뚜껑"},{img:"v2/05-12r.webp",alt:"한국 한복과 궁궐 맨홀뚜껑"},{img:"v2/05-13r.webp",alt:"프랑스 빵과 에펠탑 맨홀뚜껑"}]},
+{head:"3학년 1반"},
+{img:"v18/g4.webp",n:"3101 고경민",alt:"프랑스 와인과 빵, 에펠탑 맨홀뚜껑"},
+{img:"v18/c7.webp",n:"3102 고서은",alt:"한국 한복과 궁궐 맨홀뚜껑"},
+{img:"v18/h8.webp",n:"3103 권보은",alt:"영국 타워브리지와 인물 맨홀뚜껑"},
+{img:"v18/c4.webp",n:"3104 권윤아",alt:"독일 브란덴부르크 문과 소시지 맨홀뚜껑"},
+{img:"v18/h5.webp",n:"3105 김민주",alt:"런던 타워브리지와 자전거 맨홀뚜껑"},
+{img:"v18/g1.webp",n:"3106 김서연",alt:"미국 자유의 여신상과 독수리 맨홀뚜껑"},
+{img:"v18/c2.webp",n:"3107 변지민",alt:"이집트 피라미드와 스핑크스 맨홀뚜껑"},
+{img:"v18/h4.webp",n:"3108 안수빈",alt:"일본 후지산과 온천 맨홀뚜껑"},
+{img:"v18/c8.webp",n:"3110 이연재",alt:"프랑스 열기구와 언덕 맨홀뚜껑"},
+{img:"v18/h1.webp",n:"3111 정진희",alt:"프랑스 개선문과 알프스 맨홀뚜껑"},
+{img:"v18/c6.webp",n:"3112",alt:"미국 국기와 자유의 여신상 맨홀뚜껑"},
+{img:"v18/g5.webp",n:"3113",alt:"중국 톈안먼과 용 맨홀뚜껑"},
+{img:"v18/c5.webp",n:"3114 고성준",alt:"그리스 신전 맨홀뚜껑"},
+{img:"v18/g3.webp",n:"3117",alt:"중국 판다와 만리장성 맨홀뚜껑"},
+{img:"v18/c1.webp",n:"3118",alt:"일본 도리이와 기모노 맨홀뚜껑"},
+{img:"v18/h3.webp",n:"3119 이승민",alt:"영국 빅벤과 빨간 버스 맨홀뚜껑"},
+{img:"v18/g2.webp",n:"3121",alt:"러시아 국기와 마트료시카 맨홀뚜껑"},
+{img:"v18/c3.webp",n:"3122",alt:"튀르키예 케밥과 탑 맨홀뚜껑"},
+{img:"v18/g6.webp",n:"3123",alt:"이탈리아 피사의 사탑과 바다 맨홀뚜껑"},
+{img:"v18/h2.webp",n:"3124",alt:"그리스 산토리니와 올리브 맨홀뚜껑"},
+{img:"v18/h6.webp",alt:"러시아 성 바실리 대성당과 마트료시카 맨홀뚜껑"},
+{img:"v18/h7.webp",alt:"캄보디아 앙코르와트 맨홀뚜껑"},
+{head:"3학년 2반"},
+{img:"v18/b6.webp",n:"3201",alt:"호주 오페라하우스 맨홀뚜껑"},
+{img:"v18/i2.webp",n:"3202 고다혜",alt:"그리스 바다와 배 맨홀뚜껑"},
+{img:"v18/a1.webp",n:"3203 고유나",alt:"서울 남산타워와 한강 맨홀뚜껑"},
+{img:"v18/a6.webp",n:"3204 김민채",alt:"이집트 파라오와 피라미드 맨홀뚜껑"},
+{img:"v18/b3.webp",n:"3205",alt:"일본 도쿄타워와 후지산 맨홀뚜껑"},
+{img:"v18/b5.webp",n:"3206 윤지예",alt:"호주 다리와 코알라 맨홀뚜껑"},
+{img:"v18/b4.webp",n:"3207 이송희",alt:"러시아 곰과 아코디언 맨홀뚜껑"},
+{img:"v18/a5.webp",n:"3209 채모아",alt:"그리스 산토리니 마을 맨홀뚜껑"},
+{img:"v18/a4.webp",n:"3210 한이은",alt:"영국 우표 모음 맨홀뚜껑"},
+{img:"v18/i1.webp",n:"3211 한지아",alt:"프랑스 루브르와 개선문 맨홀뚜껑"},
+{img:"v18/i7.webp",n:"3212",alt:"독일 브란덴부르크 문 맨홀뚜껑"},
+{img:"v18/a3.webp",n:"3213 고준혁",alt:"한국 남산타워와 위인들 맨홀뚜껑"},
+{img:"v18/i4.webp",n:"3214",alt:"브라질 예수상과 국기 맨홀뚜껑"},
+{img:"v18/i3.webp",n:"3215 김승준",alt:"러시아 성당과 인공위성 맨홀뚜껑"},
+{img:"v18/i6.webp",n:"3216 김유빈",alt:"영국 타워브리지 맨홀뚜껑"},
+{img:"v18/i5.webp",n:"3217",alt:"브라질 예수상과 축구공 맨홀뚜껑"},
+{img:"v18/b1.webp",n:"3218 김채울",alt:"스페인 사그라다 파밀리아 맨홀뚜껑"},
+{img:"v18/b2.webp",n:"3219 문강우",alt:"독일 브란덴부르크 문과 독수리 맨홀뚜껑"},
+{img:"v18/b7.webp",n:"3220 박현오",alt:"미국 농구와 고층 건물 맨홀뚜껑"},
+{img:"v18/i8.webp",n:"3221",alt:"이탈리아 피자와 피사의 사탑 맨홀뚜껑"},
+{img:"v18/a8.webp",n:"3222",alt:"미국 자유의 여신상과 햄버거 맨홀뚜껑"},
+{img:"v18/a7.webp",n:"3223",alt:"이집트 피라미드 맨홀뚜껑"},
+{img:"v18/a2.webp",n:"3224",alt:"스페인 하몬과 투우 맨홀뚜껑"},
+{head:"3학년 3반"},
+{img:"v18/d1.webp",n:"3301",alt:"일본 라멘과 도리이 맨홀뚜껑"},
+{img:"v18/e4.webp",n:"3302",alt:"그리스 산토리니와 국기 맨홀뚜껑"},
+{img:"v18/e6.webp",n:"3303 김선빈",alt:"새와 꽃과 탑 맨홀뚜껑"},
+{img:"v18/f4.webp",n:"3304 김하은",alt:"한국 광화문과 매화 맨홀뚜껑"},
+{img:"v18/d2.webp",n:"3305",alt:"영국 타워브리지와 홍차 맨홀뚜껑"},
+{img:"v18/d6.webp",n:"3306",alt:"이탈리아 피사의 사탑과 피자 맨홀뚜껑"},
+{img:"v18/d7.webp",n:"3307 빈유림",alt:"독일 브란덴부르크 문과 노을 맨홀뚜껑"},
+{img:"v18/e2.webp",n:"3308",alt:"할리우드 맨홀뚜껑"},
+{img:"v18/e1.webp",n:"3309 임현진",alt:"브라질 예수상과 앵무새 맨홀뚜껑"},
+{img:"v18/d8.webp",n:"3310 전수빈",alt:"일본 성과 벚꽃 맨홀뚜껑"},
+{img:"v18/f1.webp",n:"3311 홍예은",alt:"브라질 국기와 축제 맨홀뚜껑"},
+{img:"v18/e7.webp",n:"3313 권빈",alt:"프랑스 빵과 에펠탑 맨홀뚜껑"},
+{img:"v18/e5.webp",n:"3314 김민준",alt:"미국 그랜드캐니언 맨홀뚜껑"},
+{img:"v18/f9.webp",n:"3315",alt:"독일 프레첼과 탑 맨홀뚜껑"},
+{img:"v18/f6.webp",n:"3316",alt:"이탈리아 조각 피자 맨홀뚜껑"},
+{img:"v18/d4.webp",n:"3317",alt:"중국 톈안먼과 대나무 맨홀뚜껑"},
+{img:"v18/f2.webp",n:"3319",alt:"이집트 스핑크스와 축구 선수 맨홀뚜껑"},
+{img:"v18/e8.webp",n:"3320",alt:"러시아 국기와 만두 맨홀뚜껑"},
+{img:"v18/f5.webp",n:"3321",alt:"이탈리아 판테온 맨홀뚜껑"},
+{img:"v18/d3.webp",n:"3322",alt:"스페인 국기와 축구공 맨홀뚜껑"},
+{img:"v18/f3.webp",n:"3323 이한결",alt:"스페인 축구 유니폼과 성당 맨홀뚜껑"},
+{img:"v18/e3.webp",n:"3324 최주원",alt:"미국 국기와 자유의 여신상 맨홀뚜껑"},
+{img:"v18/f8.webp",n:"3325",alt:"프랑스 에펠탑 맨홀뚜껑"},
+{img:"v18/d5.webp",alt:"그리스 국기와 파란 지붕 맨홀뚜껑"},
+{img:"v18/f7.webp",alt:"중국 만리장성과 판다 맨홀뚜껑"}]},
 {s:'미술',g:'2학년',t:'나만의 책거리',cut:3,media:[
 {img:"v2/06-11.webp",n:"2102 김주희",alt:"매화 꽃병과 토끼"},
 {img:"v2/06-01.webp",n:"2105 유혜인",alt:"꽃병과 토끼, 빵"},
@@ -378,7 +451,7 @@ const works=[
 {img:"v8/15-09.webp",n:"1324 유아인",alt:"인권신문: 홀로코스트"}]}];
 const $=i=>document.getElementById(i);
 const rooms=[['music','음악'],['pe','체육'],['art','미술'],['soc','사회'],['eth','도덕'],['job','진로와직업'],['sci','과학']].map(([k,s])=>({k,s}));
-const kind={0:'lp',1:'wide',2:'tall',3:'info',4:'bubble',5:'sheet',6:'bubble cut',7:'shelf',8:'lab',9:'mosaic',10:'bubble cut',11:'sheet',12:'face',13:'mobile',14:'sheet three'},shorts=['','','','환경 인포그래픽','맨홀뚜껑','책거리','타이포그래픽','','3D펜','전도테이프 카드','나를 사물로','과자 봉지','내 얼굴 그리GO!','스핀아트 모빌','생명존중 포스터'];
+const kind={0:'lp',1:'wide',2:'tall',3:'info',4:'lids',5:'sheet',6:'bubble cut',7:'shelf',8:'lab',9:'mosaic',10:'bubble cut',11:'sheet',12:'face',13:'mobile',14:'sheet three'},shorts=['','','','환경 인포그래픽','맨홀뚜껑','책거리','타이포그래픽','','3D펜','전도테이프 카드','나를 사물로','과자 봉지','내 얼굴 그리GO!','스핀아트 모빌','생명존중 포스터'];
 $('rooms').innerHTML=rooms.map(r=>`<button data-r="${r.k}" class="${r.k}"><img src="v12/${r.k}.webp" alt=""><b>${r.s}</b></button>`).join('');
 const tag=m=>{const a=(m.n||'').split(' ');return /^[\d-]+$/.test(a[0])?`<span>${a.shift()}</span>${a.join(' ')}`:a.join(' ')};
 /* 마지막 줄에도 나무판이 끝까지 이어지게 빈칸을 채운다 */
