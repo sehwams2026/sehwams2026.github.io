@@ -97,7 +97,10 @@ main{flex:1;width:100%;max-width:1120px;margin:auto;padding:26px 18px 40px}
 @media(prefers-reduced-motion:reduce){.lit b{opacity:1}.lit i{opacity:.1}}
 .soon{text-align:center;color:#6d5f54}
 
-.lids{display:flex;flex-wrap:wrap;justify-content:center;gap:20px 14px;max-width:1120px;margin:0 auto}.lids .named{width:calc(50% - 7px)}.lids img{width:100%;height:auto;aspect-ratio:1;max-height:none;border-radius:50%;box-shadow:none;filter:drop-shadow(0 4px 7px #40342c40);transition:transform .5s cubic-bezier(.3,1.9,.45,1)}.lids button:hover img{transform:scale(1.05)}@media(min-width:700px){.lids{gap:26px 24px}.lids .named{width:calc(25% - 18px)}}
+/* 맨홀뚜껑: 크고 작은 동그라미가 불규칙하게 모이고, 화면 가운데로 올수록 볼록 커진다 */
+.lids{display:block;position:relative}.lids .named{position:absolute;left:0;top:0;transform-origin:50% 50%;will-change:transform}.lids button{display:block;width:100%;border-radius:50%;transform:translate(var(--x,0),var(--y,0));transition:transform .5s cubic-bezier(.3,1.7,.5,1);touch-action:manipulation}
+.lids img{display:block;width:100%;height:auto;aspect-ratio:1;max-height:none;border-radius:50%;box-shadow:none;filter:drop-shadow(0 4px 6px #40342c40);transition:transform .45s cubic-bezier(.3,1.9,.45,1)}.lids .on img{transform:scale(1.14);animation:bob .75s ease-out}.lids .named:has(.on){z-index:3}
+.lids p{position:absolute;left:50%;top:100%;translate:-50% 0;padding:3px 0 0;font-size:14px;line-height:18px;white-space:nowrap;transition:transform .45s,opacity .2s}.lids .on+p{transform:translateY(9px)}@media(min-width:700px){.lids p{font-size:16px;line-height:20px}}
 /* 크게 보기 */
 dialog{border:0;padding:0;background:#2b2420;color:#fffefa;width:100vw;height:100%;max-width:none;max-height:none}
 #read{background:#5a5da8;overflow:hidden}#read iframe{display:block;border:0;width:100%;height:100%}
@@ -201,7 +204,6 @@ const works=[
 {img:"v4/04-2.webp",n:"3103 권보은",alt:"바다의 목소리를 들어줘!",po:1},
 {img:"v4/04-4.webp",n:"3204 김민채",alt:"바다를 위협하는 오염물질",po:1}]},
 {s:'미술',g:'3학년',t:'맨홀뚜껑 디자인',cut:1,media:[
-{head:"3학년 1반"},
 {img:"v18/g4.webp",n:"3101 고경민",alt:"프랑스 와인과 빵, 에펠탑 맨홀뚜껑"},
 {img:"v18/c7.webp",n:"3102 고서은",alt:"한국 한복과 궁궐 맨홀뚜껑"},
 {img:"v18/h8.webp",n:"3103 권보은",alt:"영국 타워브리지와 인물 맨홀뚜껑"},
@@ -224,7 +226,6 @@ const works=[
 {img:"v18/h2.webp",n:"3124 홍석빈",alt:"그리스 산토리니와 올리브 맨홀뚜껑"},
 {img:"v18/h6.webp",alt:"러시아 성 바실리 대성당과 마트료시카 맨홀뚜껑"},
 {img:"v18/h7.webp",alt:"캄보디아 앙코르와트 맨홀뚜껑"},
-{head:"3학년 2반"},
 {img:"v18/b6.webp",n:"3201 강예서",alt:"호주 오페라하우스 맨홀뚜껑"},
 {img:"v18/i2.webp",n:"3202 고다혜",alt:"그리스 바다와 배 맨홀뚜껑"},
 {img:"v18/a1.webp",n:"3203 고유나",alt:"서울 남산타워와 한강 맨홀뚜껑"},
@@ -248,7 +249,6 @@ const works=[
 {img:"v18/a8.webp",n:"3222 윤상우",alt:"미국 자유의 여신상과 햄버거 맨홀뚜껑"},
 {img:"v18/a7.webp",n:"3223 윤찬웅",alt:"이집트 피라미드 맨홀뚜껑"},
 {img:"v18/a2.webp",n:"3224 전대연",alt:"스페인 하몬과 투우 맨홀뚜껑"},
-{head:"3학년 3반"},
 {img:"v18/d1.webp",n:"3301 고민주",alt:"일본 라멘과 도리이 맨홀뚜껑"},
 {img:"v18/e4.webp",n:"3302 고유진",alt:"그리스 산토리니와 국기 맨홀뚜껑"},
 {img:"v18/e6.webp",n:"3303 김선빈",alt:"새와 꽃과 탑 맨홀뚜껑"},
@@ -488,7 +488,27 @@ const wall=e=>{const W=e.clientWidth,big=W>=700,g=big?16:10,el={},cap={};[...e.c
  const put=(n,x,y,w)=>{const h=n.a*w+n.b;if(n.n){el[n.n].style.cssText=`left:${x}px;top:${y}px;width:${w}px`;return h}n.c.forEach(k=>{if(n.v)y+=put(k,x,y,w)+g;else{const q=(h-k.b)/k.a;put(k,x,y,q);x+=q+g}});return h};
  let y=0;walls[+big].forEach(r=>{y+=put(m(r),0,y,W)+g});e.style.height=y-g+'px';
  const B=[...e.children];bubble(B,B.map(d=>({x:d.offsetLeft+d.offsetWidth/2,y:d.offsetTop+d.offsetHeight/2,r:Math.min(d.offsetWidth,d.offsetHeight)/2})),7)};
-const pack=()=>{const M=$('room').querySelector('.mosaic');if(M)return wall(M);const e=$('room').querySelector('.bubble');if(!e)return;const cut=spots[$('room').className.match(/ w(\d+)/)[1]];
+/* 볼록 렌즈 배열 */
+let L=null;
+const lens=e=>{const W=e.clientWidth,big=W>=700,g=big?9:5,tx=big?52:44,th=big?27:24,lo=big?118:98,hi=big?212:158,D=[...e.children],P=[];let q=7;const rnd=()=>(q=q*16807%2147483647)/2147483647;
+ /* 작품은 동그라미 하나, 이름은 그 아래 작은 동그라미 셋으로 보고 겹치지 않는 가장 위쪽 자리를 찾는다 */
+ const C=(r)=>[[0,0,r+g/2],[0,r+th/2,th/2],[-tx+th/2,r+th/2,th/2],[tx-th/2,r+th/2,th/2]];
+ D.forEach((d,i)=>{const r=(lo+(hi-lo)*[.95,.1,.55,.3,1,.2,.7,0,.45][i%9]*(.82+.18*rnd()))/2,c=C(r),X=Math.max(r,tx);let b=null;
+  for(let x=X;x<=W-X+.5;x+=big?7:4){let y=r;for(const p of P)for(const u of p.c)for(const v of c){const dx=x+v[0]-p.x-u[0],R=u[2]+v[2],h=R*R-dx*dx;if(h>0)y=Math.max(y,p.y+u[1]+Math.sqrt(h)-v[1])}
+   const k=y+r*.6+rnd()*(big?26:14);if(!b||k<b.k)b={k,x,y}}
+  P.push({x:b.x,y:b.y,r,c,s:.5,v:0});d.style.width=2*r+'px'});
+ /* 왼쪽 오른쪽 빈 곳을 똑같이 나눈다 */
+ const l=Math.min(...P.map(p=>p.x-p.r)),m=Math.max(...P.map(p=>p.x+p.r)),o=(W-l-m)/2;P.forEach(p=>p.x+=o);
+ const H=Math.max(...P.map(p=>p.y+p.r+th));e.style.height=H+'px';L={e,D,P,W,H,on:0};bubble(D.map(d=>d.firstElementChild),P,14);bulge()};
+const bulge=()=>{if(L&&!L.on){L.on=1;requestAnimationFrame(tick)}};
+const tick=()=>{if(!L)return;const {e,D,P,W,H}=L;if(!e.isConnected){L=null;return}L.on=0;const still=matchMedia('(prefers-reduced-motion:reduce)').matches,top=e.getBoundingClientRect().top,vh=innerHeight,near=Math.min(vh*.3,H/2),f=Math.min(Math.max(vh*.5-top,near),H-near),h=vh*.62;let go=0;
+ P.forEach((p,i)=>{const dx=(p.x-W/2)/(W*.5),dy=(p.y-f)/h,d=Math.min(1,dy*dy+dx*dx*.22),z=still?1:1.02-.39*d;
+  if(still)p.s=z;else{p.v=(p.v+(z-p.s)*.16)*.72;p.s+=p.v;if(Math.abs(p.v)>.0006||Math.abs(z-p.s)>.0015)go=1;else p.s=z}
+  const k=still?1:1-.13*d,x=W/2+(p.x-W/2)*k,y=p.y-(still?0:Math.max(-1,Math.min(1,dy))*d*h*.07);
+  D[i].style.transform=`translate3d(${(x-p.r).toFixed(1)}px,${(y-p.r).toFixed(1)}px,0) scale(${p.s.toFixed(4)})`});
+ if(go)bulge()};
+addEventListener('scroll',bulge,{passive:true});
+const pack=()=>{L=null;const Z=$('room').querySelector('.lids');if(Z)return lens(Z);const M=$('room').querySelector('.mosaic');if(M)return wall(M);const e=$('room').querySelector('.bubble');if(!e)return;const cut=spots[$('room').className.match(/ w(\d+)/)[1]];
  if(cut){const big=e.clientWidth>=700,[h,...S]=cut[+big],B=[...e.children];e.style.height=h*e.clientWidth/(big?1084:354)+'px';B.forEach((b,i)=>{const s=S[i];if(s)b.style.cssText=`left:${s[0]}%;top:${s[1]}%;width:${s[2]}%`});
   return bubble(B,B.map(b=>({x:b.offsetLeft+b.offsetWidth/2,y:b.offsetTop+b.offsetWidth*(+b.querySelector('img').naturalHeight/b.querySelector('img').naturalWidth||1)/2,r:b.offsetWidth/2})))}
  const W=e.clientWidth,s=W<700?(W-18)/2:202,g=W<700?8:12,B=[...e.children],K=W<700?[1.34,1,1.02,1.2,1,1.4,1,1,1.26,1,1.08,1.34,1]:[1.5,1.02,1.28,1,1.62,1.1,1,1.38,1.05,1.5,1,1.22,1.1],P=[];
